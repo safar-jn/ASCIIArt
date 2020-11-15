@@ -1,0 +1,6 @@
+package output
+
+trait Writer
+{
+
+}

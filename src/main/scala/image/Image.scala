@@ -1,0 +1,6 @@
+package image
+
+class Image
+{
+
+}

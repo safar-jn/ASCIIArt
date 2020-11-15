@@ -1,0 +1,6 @@
+package input
+
+trait Parser
+{
+
+}
