@@ -1,6 +1,0 @@
-package image
-
-class Image
-{
-
-}
