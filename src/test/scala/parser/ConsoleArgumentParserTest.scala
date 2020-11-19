@@ -225,7 +225,7 @@ class ConsoleArgumentParserTest extends FunSuite
 
         args = List(ImageArgument("file.jpg"), FlipArgument('x'), FlipArgument('x'), OutputConsoleArgument)
         conf = ConsoleArgumentParser.getConfig(args)
-        assert(conf.filters.length == 2)
+        assert(conf.filters.length == 1)
         assert(conf.writers.length == 1)
 
         args = List(ImageArgument("file.jpg"), OutputConsoleArgument, OutputConsoleArgument)

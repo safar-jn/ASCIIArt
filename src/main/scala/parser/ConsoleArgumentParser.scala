@@ -170,7 +170,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                     if(!filters.exists(f => f.isInstanceOf[InvertFilter])) filters += new InvertFilter
                 case FlipArgument(v) =>
                     if(!filters.exists(f => f.isInstanceOf[FlipFilter] && f.asInstanceOf[FlipFilter].axis == v))
-                        filters += new ScaleFilter(v)
+                        filters += new FlipFilter(v)
                 case BrightnessArgument(v) =>
                     if(!filters.exists(f => f.isInstanceOf[BrightnessFilter])) filters += new BrightnessFilter(v)
                 case OutputConsoleArgument =>
