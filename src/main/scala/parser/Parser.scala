@@ -16,7 +16,7 @@ trait Parser[IN, OUT]
      * @param item - original item to parse
      * @return parsed item
      */
-    def parseSingle(item: IN): OUT
+    def parse(item: IN): OUT
 
     /**
      * Default implementation: Takes an iterable collection and calls parseSingle() on each item
@@ -29,7 +29,7 @@ trait Parser[IN, OUT]
         val buffer: ListBuffer[OUT] = ListBuffer.empty
 
         for (item <- items)
-            buffer += this.parseSingle(item)
+            buffer += this.parse(item)
 
         buffer.toList
     }

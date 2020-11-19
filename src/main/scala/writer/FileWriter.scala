@@ -1,7 +1,7 @@
 package writer
 
 
-class FileWriter(val path: String) extends OutputWriter
+class FileWriter(val file: String) extends OutputWriter
 {
     // TODO
 //    throw new Exception("Missing implementation")

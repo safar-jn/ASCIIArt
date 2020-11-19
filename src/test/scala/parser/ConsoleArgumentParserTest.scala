@@ -1,176 +1,178 @@
 package parser
 
 import main.Config
+import filter._
+import writer._
 import org.scalatest.FunSuite
 
 class ConsoleArgumentParserTest extends FunSuite
 {
-    test("parseSingle--image--valid")
+    test("parse--image--valid")
     {
-        var arg: ConsoleArgument = ConsoleArgumentParser.parseSingle("--image:file.jpg")
+        var arg: ConsoleArgument = ConsoleArgumentParser.parse("--image:file.jpg")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "file.jpg")
 
-        arg = ConsoleArgumentParser.parseSingle("--image:file.jpeg")
+        arg = ConsoleArgumentParser.parse("--image:file.jpeg")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "file.jpeg")
 
-        arg = ConsoleArgumentParser.parseSingle("--image:file.png")
+        arg = ConsoleArgumentParser.parse("--image:file.png")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "file.png")
 
-        arg = ConsoleArgumentParser.parseSingle("--image:file.gif")
+        arg = ConsoleArgumentParser.parse("--image:file.gif")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "file.gif")
 
-        arg = ConsoleArgumentParser.parseSingle("--image:../file.gif")
+        arg = ConsoleArgumentParser.parse("--image:../file.gif")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "../file.gif")
 
-        arg = ConsoleArgumentParser.parseSingle("--image:C:\\file.gif")
+        arg = ConsoleArgumentParser.parse("--image:C:\\file.gif")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "C:\\file.gif")
 
-        arg = ConsoleArgumentParser.parseSingle("--image:/root/file.gif")
+        arg = ConsoleArgumentParser.parse("--image:/root/file.gif")
         assert(arg.isInstanceOf[ImageArgument] && arg.value == "/root/file.gif")
     }
 
-    test("parseSingle--image--invalid")
+    test("parse--image--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--image:"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--image:file.zip"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--image:pa|th/file.png"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--image:file*.png"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--image:"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--image:file.zip"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--image:pa|th/file.png"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--image:file*.png"))
     }
 
-    test("parseSingle--rotate--valid")
+    test("parse--rotate--valid")
     {
-        var arg: ConsoleArgument = ConsoleArgumentParser.parseSingle("--rotate:90")
+        var arg: ConsoleArgument = ConsoleArgumentParser.parse("--rotate:90")
         assert(arg.isInstanceOf[RotateArgument] && arg.value == 90)
 
-        arg = ConsoleArgumentParser.parseSingle("--rotate:+90")
+        arg = ConsoleArgumentParser.parse("--rotate:+90")
         assert(arg.isInstanceOf[RotateArgument] && arg.value == 90)
 
-        arg = ConsoleArgumentParser.parseSingle("--rotate:-90")
+        arg = ConsoleArgumentParser.parse("--rotate:-90")
         assert(arg.isInstanceOf[RotateArgument] && arg.value == -90)
     }
 
-    test("parseSingle--rotate--invalid")
+    test("parse--rotate--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--rotate:"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--rotate:+-90"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--rotate:asdf"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--rotate:"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--rotate:+-90"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--rotate:asdf"))
     }
 
-    test("parseSingle--scale--valid")
+    test("parse--scale--valid")
     {
-        var arg: ConsoleArgument = ConsoleArgumentParser.parseSingle("--scale:.25")
+        var arg: ConsoleArgument = ConsoleArgumentParser.parse("--scale:.25")
         assert(arg.isInstanceOf[ScaleArgument] && arg.value == 0.25)
 
-        arg = ConsoleArgumentParser.parseSingle("--scale:0.25")
+        arg = ConsoleArgumentParser.parse("--scale:0.25")
         assert(arg.isInstanceOf[ScaleArgument] && arg.value == 0.25)
 
-        arg = ConsoleArgumentParser.parseSingle("--scale:1")
+        arg = ConsoleArgumentParser.parse("--scale:1")
         assert(arg.isInstanceOf[ScaleArgument] && arg.value == 1.0)
 
-        arg = ConsoleArgumentParser.parseSingle("--scale:4")
+        arg = ConsoleArgumentParser.parse("--scale:4")
         assert(arg.isInstanceOf[ScaleArgument] && arg.value == 4.0)
     }
 
-    test("parseSingle--scale--invalid")
+    test("parse--scale--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--scale:"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--scale:0.5"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--scale:.5"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--scale:2"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--scale:asdf"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--scale:"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--scale:0.5"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--scale:.5"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--scale:2"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--scale:asdf"))
     }
 
-    test("parseSingle--invert--valid")
+    test("parse--invert--valid")
     {
-        assert(ConsoleArgumentParser.parseSingle("--invert:") == InvertArgument)
+        assert(ConsoleArgumentParser.parse("--invert:") == InvertArgument)
     }
 
-    test("parseSingle--invert--invalid")
+    test("parse--invert--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--invert:10"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--invert:asdf"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--invert:10"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--invert:asdf"))
     }
 
-    test("parseSingle--flip--valid")
+    test("parse--flip--valid")
     {
-        var arg: ConsoleArgument = ConsoleArgumentParser.parseSingle("--flip:x")
+        var arg: ConsoleArgument = ConsoleArgumentParser.parse("--flip:x")
         assert(arg.isInstanceOf[FlipArgument] && arg.value == 'x')
 
-        arg = ConsoleArgumentParser.parseSingle("--flip:X")
+        arg = ConsoleArgumentParser.parse("--flip:X")
         assert(arg.isInstanceOf[FlipArgument] && arg.value == 'x')
 
-        arg = ConsoleArgumentParser.parseSingle("--flip:y")
+        arg = ConsoleArgumentParser.parse("--flip:y")
         assert(arg.isInstanceOf[FlipArgument] && arg.value == 'y')
 
-        arg = ConsoleArgumentParser.parseSingle("--flip:Y")
+        arg = ConsoleArgumentParser.parse("--flip:Y")
         assert(arg.isInstanceOf[FlipArgument] && arg.value == 'y')
     }
 
-    test("parseSingle--flip--invalid")
+    test("parse--flip--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--flip:"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--flip:z"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--flip:asdf"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--flip:0"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--flip:"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--flip:z"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--flip:asdf"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--flip:0"))
     }
 
-    test("parseSingle--brightness--valid")
+    test("parse--brightness--valid")
     {
-        var arg: ConsoleArgument = ConsoleArgumentParser.parseSingle("--brightness:100")
+        var arg: ConsoleArgument = ConsoleArgumentParser.parse("--brightness:100")
         assert(arg.isInstanceOf[BrightnessArgument] && arg.value == 100)
 
-        arg = ConsoleArgumentParser.parseSingle("--brightness:+100")
+        arg = ConsoleArgumentParser.parse("--brightness:+100")
         assert(arg.isInstanceOf[BrightnessArgument] && arg.value == 100)
 
-        arg = ConsoleArgumentParser.parseSingle("--brightness:-100")
+        arg = ConsoleArgumentParser.parse("--brightness:-100")
         assert(arg.isInstanceOf[BrightnessArgument] && arg.value == 0)
 
-        arg = ConsoleArgumentParser.parseSingle("--brightness:1000")
+        arg = ConsoleArgumentParser.parse("--brightness:1000")
         assert(arg.isInstanceOf[BrightnessArgument] && arg.value == 255)
     }
 
-    test("parseSingle--brightness--invalid")
+    test("parse--brightness--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--brightness:"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--brightness:+-100"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--brightness:asdf"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--brightness:"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--brightness:+-100"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--brightness:asdf"))
     }
 
-    test("parseSingle--outputConsole--valid")
+    test("parse--outputConsole--valid")
     {
-        assert(ConsoleArgumentParser.parseSingle("--output-console:") == OutputConsoleArgument)
+        assert(ConsoleArgumentParser.parse("--output-console:") == OutputConsoleArgument)
     }
 
-    test("parseSingle--outputConsole--invalid")
+    test("parse--outputConsole--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--output-console:10"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--output-console:asdf"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--output-console:10"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--output-console:asdf"))
     }
 
-    test("parseSingle--outputFile--valid")
+    test("parse--outputFile--valid")
     {
-        var arg: ConsoleArgument = ConsoleArgumentParser.parseSingle("--output-file:file.txt")
+        var arg: ConsoleArgument = ConsoleArgumentParser.parse("--output-file:file.txt")
         assert(arg.isInstanceOf[OutputFileArgument] && arg.value == "file.txt")
 
-        arg = ConsoleArgumentParser.parseSingle("--output-file:../file.txt")
+        arg = ConsoleArgumentParser.parse("--output-file:../file.txt")
         assert(arg.isInstanceOf[OutputFileArgument] && arg.value == "../file.txt")
 
-        arg = ConsoleArgumentParser.parseSingle("--output-file:/root/file.txt")
+        arg = ConsoleArgumentParser.parse("--output-file:/root/file.txt")
         assert(arg.isInstanceOf[OutputFileArgument] && arg.value == "/root/file.txt")
     }
 
-    test("parseSingle--outputFile--invalid")
+    test("parse--outputFile--invalid")
     {
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--output-file:"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--output-file:file.png"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--image:pa|th/file.txt"))
-        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parseSingle("--image:file*.txt"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--output-file:"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--output-file:file.png"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--image:pa|th/file.txt"))
+        assertThrows[InvalidArgumentValueException](ConsoleArgumentParser.parse("--image:file*.txt"))
     }
 
-    test("parseSingle--unknownArgument")
+    test("parse--unknownArgument")
     {
-        assertThrows[UnknownArgumentException](ConsoleArgumentParser.parseSingle("--someOtherArg:value"))
-        assertThrows[UnknownArgumentException](ConsoleArgumentParser.parseSingle("asdf"))
+        assertThrows[UnknownArgumentException](ConsoleArgumentParser.parse("--someOtherArg:value"))
+        assertThrows[UnknownArgumentException](ConsoleArgumentParser.parse("asdf"))
     }
 
     test("parseMultiple--valid")
@@ -208,7 +210,9 @@ class ConsoleArgumentParserTest extends FunSuite
         var args: List[ConsoleArgument] = List(ImageArgument("file.jpg"), InvertArgument, OutputConsoleArgument)
         var conf: Config = ConsoleArgumentParser.getConfig(args)
         assert(conf.filters.length == 1)
+        assert(conf.filters.last.isInstanceOf[InvertFilter])
         assert(conf.writers.length == 1)
+        assert(conf.writers.last.isInstanceOf[ConsoleWriter])
 
         args = List(ImageArgument("file.jpg"), FlipArgument('x'), RotateArgument(10), InvertArgument, OutputConsoleArgument)
         conf = ConsoleArgumentParser.getConfig(args)
@@ -243,7 +247,6 @@ class ConsoleArgumentParserTest extends FunSuite
         assert(conf.filters.length == 2)
         assert(conf.writers.length == 1)
 
-        import filter.RotateFilter
         args = List(ImageArgument("file.jpg"), RotateArgument(100), RotateArgument(150), OutputConsoleArgument)
         conf = ConsoleArgumentParser.getConfig(args)
         assert(conf.filters.length == 1)

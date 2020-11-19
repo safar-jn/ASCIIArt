@@ -28,7 +28,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
      * @param item - original string
      * @return ConsoleArgument - parsed argument with correct string value
      */
-    override def parseSingle(item: String): ConsoleArgument =
+    override def parse(item: String): ConsoleArgument =
     {
         val arg: Array[String] = item.split(":", 2).appended("")
 
@@ -40,6 +40,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                     """^(?:(?:(?:\w:)?(?:\\|\/)?)|(?:\\\\))?(?:[^\\\/:<>|*?"]+(?:\\|\/)?)*$""",
                     s"'${arg(0)} <path>' : invalid path"
                 )
+                // TODO: this probobly check at filter level
                 validate(
                     arg(1),
                     """(?i).*[^\\\/:<>|*?"]+\.(jpg|jpeg|png|gif)""",
@@ -54,6 +55,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                 )
                 RotateArgument(arg(1).toInt)
             case "--scale" =>
+                // TODO: this probobly check at filter level; change regex for detecting floats
                 validate(
                     arg(1),
                     """(0?.25|1|4)""",
@@ -93,6 +95,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                     """^(?:(?:(?:\w:)?(?:\\|\/)?)|(?:\\\\))?(?:[^\\\/:<>|*?"]+(?:\\|\/)?)*$""",
                     s"'${arg(0)} <path>' : invalid path"
                 )
+                // TODO: this probobly check at filter level
                 validate(
                     arg(1),
                     """(?i).*[^\\\/:<>|*?"]+\.txt""",
@@ -123,12 +126,12 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
             {
                 if (!i.startsWith("--"))
                 {
-                    parsedArgs += this.parseSingle(arg + i)
+                    parsedArgs += this.parse(arg + i)
                     arg = ""
                 }
                 else
                 {
-                    parsedArgs += this.parseSingle(arg)
+                    parsedArgs += this.parse(arg)
                     arg = i + ":"
                 }
             }
@@ -137,7 +140,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
         }
 
         if (!arg.isEmpty)
-            parsedArgs += this.parseSingle(arg)
+            parsedArgs += this.parse(arg)
 
         parsedArgs.toList
     }
