@@ -6,4 +6,3 @@ class SimpleAsciiConverter extends FunSuite
 {
 
 }
-A

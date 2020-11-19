@@ -1,0 +1,6 @@
+package filter
+
+class BrightnessFilterTest
+{
+
+}

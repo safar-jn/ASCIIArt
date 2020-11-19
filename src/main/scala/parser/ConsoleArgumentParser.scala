@@ -40,12 +40,6 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                     """^(?:(?:(?:\w:)?(?:\\|\/)?)|(?:\\\\))?(?:[^\\\/:<>|*?"]+(?:\\|\/)?)*$""",
                     s"'${arg(0)} <path>' : invalid path"
                 )
-                // TODO: this probobly check at filter level
-                validate(
-                    arg(1),
-                    """(?i).*[^\\\/:<>|*?"]+\.(jpg|jpeg|png|gif)""",
-                    s"'${arg(0)} <path>' : invalid file extension -> must be '.jpg' or '.jpeg' or '.png' or '.gif'"
-                )
                 ImageArgument(arg(1))
             case "--rotate" =>
                 validate(
@@ -55,11 +49,10 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                 )
                 RotateArgument(arg(1).toInt)
             case "--scale" =>
-                // TODO: this probobly check at filter level; change regex for detecting floats
                 validate(
                     arg(1),
-                    """(0?.25|1|4)""",
-                    s"'${arg(0)} <scale>' : invalid scale -> must be '0.25' or '1' or '4'"
+                    """\d*.\d+""",
+                    s"'${arg(0)} <scale>' : invalid scale -> must be '(+)Float'"
                 )
                 ScaleArgument(arg(1).toDouble)
             case "--invert" =>
@@ -79,12 +72,7 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                     """(\+|-)?[\d]+""",
                     s"'${arg(0)} <brightness>' : invalid brightness -> must be '(+-)Integer'"
                 )
-                arg(1).toInt match
-                {
-                    case x if x < 0 => BrightnessArgument(0)
-                    case x if x > 255 => BrightnessArgument(255)
-                    case _ => BrightnessArgument(arg(1).toInt)
-                }
+                BrightnessArgument(arg(1).toInt)
             case "--output-console" =>
                 if(!arg(1).isEmpty)
                     throw InvalidArgumentValueException(s"${arg(0)} can't have a value")
@@ -94,12 +82,6 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
                     arg(1),
                     """^(?:(?:(?:\w:)?(?:\\|\/)?)|(?:\\\\))?(?:[^\\\/:<>|*?"]+(?:\\|\/)?)*$""",
                     s"'${arg(0)} <path>' : invalid path"
-                )
-                // TODO: this probobly check at filter level
-                validate(
-                    arg(1),
-                    """(?i).*[^\\\/:<>|*?"]+\.txt""",
-                    s"'${arg(0)} <path>' : invalid file extension -> must be '.txt'"
                 )
                 OutputFileArgument(arg(1))
             case _ =>
@@ -147,7 +129,6 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
 
     /**
      * Takes parsed arguments and returns final app configuration;
-     * For duplicate arguments takes into account only last one;
      * Before return checks for mandatory args;
      *
      * @param items - original console arguments
@@ -159,27 +140,18 @@ object ConsoleArgumentParser extends InputParser[String, ConsoleArgument]
         val writers: ListBuffer[OutputWriter] = ListBuffer.empty
         var srcFile: Option[String] = None
 
-        for (arg <- items.toList.reverse)
+        for (arg <- items)
         {
             arg match
             {
-                case ImageArgument(v) =>
-                    if(srcFile.isEmpty) srcFile = Some(v)
-                case RotateArgument(v) =>
-                    if(!filters.exists(f => f.isInstanceOf[RotateFilter])) filters += new RotateFilter(v)
-                case ScaleArgument(v) =>
-                    if(!filters.exists(f => f.isInstanceOf[ScaleFilter])) filters += new ScaleFilter(v)
-                case InvertArgument =>
-                    if(!filters.exists(f => f.isInstanceOf[InvertFilter])) filters += new InvertFilter
-                case FlipArgument(v) =>
-                    if(!filters.exists(f => f.isInstanceOf[FlipFilter] && f.asInstanceOf[FlipFilter].axis == v))
-                        filters += new FlipFilter(v)
-                case BrightnessArgument(v) =>
-                    if(!filters.exists(f => f.isInstanceOf[BrightnessFilter])) filters += new BrightnessFilter(v)
-                case OutputConsoleArgument =>
-                    if(!writers.exists(f => f.isInstanceOf[ConsoleWriter])) writers += new ConsoleWriter
-                case OutputFileArgument(v) =>
-                    if(!writers.exists(f => f.isInstanceOf[FileWriter])) writers += new FileWriter(v)
+                case ImageArgument(v) => srcFile = Some(v)
+                case RotateArgument(v) => filters += new RotateFilter(v)
+                case ScaleArgument(v) => filters += new ScaleFilter(v)
+                case InvertArgument => filters += new InvertFilter
+                case FlipArgument(v) => filters += new FlipFilter(v)
+                case BrightnessArgument(v) => filters += new BrightnessFilter(v)
+                case OutputConsoleArgument => writers += new ConsoleWriter
+                case OutputFileArgument(v) => writers += new FileWriter(v)
             }
         }
 

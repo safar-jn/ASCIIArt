@@ -1,23 +1,23 @@
 package image
 
 /**
- * Inner representation of colored image
+ * Represents one image
  *
  * @param pixelGrid - 2D array of pixels
  */
 class Image(val pixelGrid: Array[Array[Pixel]])
 {
-    val width: Int = pixelGrid(0).length
     val height: Int = pixelGrid.length
+    val width: Int = pixelGrid(0).length
 
-    require(width != 0 && height != 0, "Width and Height must be > 0")
+    require(height > 0 && width > 0, "Height and width must be > 0")
 
     /**
-     * Accesses pixel at (x,y)-coordinates
+     * Accesses pixel at (row,col)-coordinates
      *
-     * @param x - col
      * @param y - row
+     * @param x - col
      * @return Pixel
      */
-    def getPixel(x: Int, y: Int): Pixel = pixelGrid(y)(x)
+    def getPixel(y: Int, x: Int): Pixel = pixelGrid(y)(x)
 }
