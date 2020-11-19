@@ -1,7 +1,8 @@
 package filter
 
-class RotateFilter extends Filter
+
+class RotateFilter(val degrees: Int) extends Filter
 {
     // TODO
-    throw new Exception("Missing implementation")
+//    throw new Exception("Missing implementation")
 }

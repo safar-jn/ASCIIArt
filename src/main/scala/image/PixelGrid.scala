@@ -1,4 +1,4 @@
-package img
+package image
 
 class PixelGrid
 {

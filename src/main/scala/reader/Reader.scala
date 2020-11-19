@@ -1,4 +1,4 @@
-package input
+package reader
 
 trait Reader
 {

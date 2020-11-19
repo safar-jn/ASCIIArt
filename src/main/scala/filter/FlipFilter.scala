@@ -1,7 +1,8 @@
 package filter
 
-class FlipFilter extends Filter
+
+class FlipFilter(val axis: Char) extends Filter
 {
     // TODO
-    throw new Exception("Missing implementation")
+//    throw new Exception("Missing implementation")
 }

@@ -1,7 +1,7 @@
 package filter
 
-class BrightnessFilter extends Filter
+class BrightnessFilter(val brightness: Int) extends Filter
 {
     // TODO
-    throw new Exception("Missing implementation")
+//    throw new Exception("Missing implementation")
 }

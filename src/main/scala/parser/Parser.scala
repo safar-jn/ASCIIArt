@@ -1,11 +1,11 @@
-package input
+package parser
 
 import scala.collection.mutable.ListBuffer
 
 /**
  * Generic prescription for all parsers
  *
- * @tparam IN - generic parameter specifying type of the original item
+ * @tparam IN  - generic parameter specifying type of the original item
  * @tparam OUT - generic parameter specifying type of the parsed item
  */
 trait Parser[IN, OUT]
@@ -21,14 +21,14 @@ trait Parser[IN, OUT]
     /**
      * Default implementation: Takes an iterable collection and calls parseSingle() on each item
      *
-     * @param items - collection of items to parse
-     * @return list of parsed items
+     * @param items - collection of original items
+     * @return collection of parsed items
      */
-    def parseMultiple(items: Iterable[IN]): List[OUT] =
+    def parseMultiple(items: Iterable[IN]): Iterable[OUT] =
     {
         val buffer: ListBuffer[OUT] = ListBuffer.empty
 
-        for(item <- items)
+        for (item <- items)
             buffer += this.parseSingle(item)
 
         buffer.toList

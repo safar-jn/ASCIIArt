@@ -1,6 +1,0 @@
-package img
-
-class Pixel
-{
-
-}

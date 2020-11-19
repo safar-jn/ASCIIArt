@@ -1,6 +1,6 @@
-package input.file
+package image
 
-class PngFileReader extends FileReader
+class Image
 {
     // TODO
     throw new Exception("Missing implementation")

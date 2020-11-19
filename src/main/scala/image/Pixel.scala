@@ -1,6 +1,6 @@
-package input.file
+package image
 
-class GifFileReader extends FileReader
+class Pixel
 {
     // TODO
     throw new Exception("Missing implementation")
