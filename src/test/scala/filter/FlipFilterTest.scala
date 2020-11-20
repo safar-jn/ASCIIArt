@@ -1,6 +1,8 @@
 package filter
 
-class FlipFilterTest
+import org.scalatest.FunSuite
+
+class FlipFilterTest extends FunSuite
 {
 
 }

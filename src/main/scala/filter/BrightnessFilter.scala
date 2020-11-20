@@ -17,7 +17,7 @@ class BrightnessFilter(val brightness: Int) extends Filter
      */
     override def applyTo(img: Image): Image =
     {
-        val filtered: pixelGrid = Array.ofDim[Pixel](img.height, img.width)
+        val filtered: PixelGrid = Array.ofDim[Pixel](img.height, img.width)
 
         for(y <- 0 until img.height; x <- 0 until img.width)
             filtered(y)(x) =

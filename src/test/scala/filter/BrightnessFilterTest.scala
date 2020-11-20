@@ -1,6 +1,8 @@
 package filter
 
-class BrightnessFilterTest
+import org.scalatest.FunSuite
+
+class BrightnessFilterTest extends FunSuite
 {
 
 }

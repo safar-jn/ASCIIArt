@@ -10,7 +10,7 @@ trait Filter
     /**
      * Just a syntax sugar for more readable code
      */
-    type pixelGrid = Array[Array[Pixel]]
+    type PixelGrid = Array[Array[Pixel]]
 
     /**
      * Applies filter to given Image
