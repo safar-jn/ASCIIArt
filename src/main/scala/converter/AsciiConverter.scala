@@ -26,7 +26,7 @@ trait AsciiConverter
     {
         case x if x <= 0 => _set.head
         case x if x >= 255 => _set.last
-        case _ => _set(((_set.length - 1) * pixel.greyscale / 255).ceil.toInt)
+        case _ => _set((_set.length * pixel.greyscale / 255).ceil.toInt)
     }
 
     /**

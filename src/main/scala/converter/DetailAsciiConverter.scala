@@ -1,7 +1,7 @@
 package converter
 
 /**
- * Extension of AsciiConverter using the 10 levels of gray method with Paul Borke set
+ * Extension of AsciiConverter using same method as '10 levels of gray', but with Paul Borke set
  */
 class DetailAsciiConverter extends AsciiConverter
 {

@@ -36,8 +36,8 @@ class Pixel private(val greyscale: Int, val r: Option[Int], val g: Option[Int], 
 
     /**
      * Helper for comparing two pixels
-     *  true if both are only greyscale and their greyscale values equal
-     *  or if both are rgb and all their values are equal
+     *  if both are colored compares all values (r, g, b, greyscale)
+     *  otherwise compares only greyscale values
      *
      * @param pixel object
      * @return true if two pixel have same values
@@ -46,12 +46,10 @@ class Pixel private(val greyscale: Int, val r: Option[Int], val g: Option[Int], 
     {
         case p: Pixel =>
         {
-            if(p.r.isEmpty && this.r.isEmpty)
-                p.greyscale == this.greyscale
-            else if(p.r.isDefined && this.r.isDefined)
+            if(p.r.isDefined && this.r.isDefined)
                 p.r.get == this.r.get && p.g.get == this.g.get && p.b.get == this.b.get && p.greyscale == this.greyscale
             else
-                false
+                p.greyscale == this.greyscale
         }
         case _ => false
     }
