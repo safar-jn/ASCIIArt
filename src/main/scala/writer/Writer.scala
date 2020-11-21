@@ -1,6 +1,0 @@
-package writer
-
-trait Writer
-{
-
-}

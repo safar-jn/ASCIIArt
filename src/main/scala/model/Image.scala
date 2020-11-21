@@ -1,11 +1,11 @@
-package image
+package model
 
 /**
  * Represents one image
  *
- * @param pixelGrid - 2D array of pixels
+ * @param pixelGrid 2D grid of pixels
  */
-class Image(val pixelGrid: Array[Array[Pixel]])
+class Image(val pixelGrid: Vector[Vector[Pixel]])
 {
     val height: Int = pixelGrid.length
     val width: Int = pixelGrid(0).length
@@ -15,8 +15,8 @@ class Image(val pixelGrid: Array[Array[Pixel]])
     /**
      * Accesses pixel at (row,col)-coordinates
      *
-     * @param y - row
-     * @param x - col
+     * @param y row
+     * @param x col
      * @return Pixel
      */
     def getPixel(y: Int, x: Int): Pixel = pixelGrid(y)(x)

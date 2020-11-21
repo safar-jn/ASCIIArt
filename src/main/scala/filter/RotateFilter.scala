@@ -1,20 +1,20 @@
 package filter
 
-import image.{Image, Pixel}
+import model.{Image, Pixel}
 
 /**
  * Filter for rotating the image
  *
- * @param degrees - number of degrees to rotate
+ * @param degrees number of degrees to rotate
  */
 class RotateFilter(val degrees: Int) extends Filter
 {
-    require(degrees % 90 == 0, "Number of degrees must be divisible by 90")
+    require(degrees % 90 == 0, "Sorry, that's too complex :( -> (number of degrees must be divisible by 90)")
 
     /**
      * Applies filter to given Image
      *
-     * @param img - original image
+     * @param img original image
      * @return filtered image
      */
     override def applyTo(img: Image): Image =
@@ -27,7 +27,7 @@ class RotateFilter(val degrees: Int) extends Filter
             case x if x > 0 => x % 4
         }
 
-        var filtered: PixelGrid = Array.ofDim[Pixel](img.height, img.width)
+        var filtered: MutablePixelGrid = Array.ofDim[Pixel](img.height, img.width)
         var height: Int = img.height
         var width: Int = img.width
 
@@ -46,6 +46,6 @@ class RotateFilter(val degrees: Int) extends Filter
                 case 3 => img.getPixel(x, height - y - 1)
             }
 
-        new Image(filtered)
+        new Image(filtered.map(_.toVector).toVector)
     }
 }

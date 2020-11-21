@@ -1,20 +1,39 @@
 package parser
 
-import main.Config
+import converter.{AsciiConverter, DetailAsciiConverter}
+import filter.Filter
+import loader.ImageLoader
+import renderer.OutputRenderer
 
 /**
- * Generic prescription for input parsers
- *
- * @tparam IN  - generic parameter specifying type of the original item
- * @tparam OUT - generic parameter specifying type of the parsed item
+ * Generic prescription for all input parsers
  */
-trait InputParser[IN, OUT] extends Parser[IN, OUT]
+trait InputParser
 {
     /**
-     * Takes parsed input items and returns app configuration
-     *
-     * @param items - parsed items
-     * @return app configuration
+     * Additional input exceptions
      */
-    def getConfig(items: Iterable[OUT]): Config
+    final case class UnknownArgumentException(msg: String = "") extends RuntimeException(msg)
+    final case class InvalidArgumentValueException(msg: String = "") extends RuntimeException(msg)
+    final case class MissingMandatoryArgumentException(msg: String = "") extends RuntimeException(msg)
+
+    /**
+     * @return image loader
+     */
+    def loader: Option[ImageLoader]
+
+    /**
+     * @return ASCII converter
+     */
+    def converter: AsciiConverter = new DetailAsciiConverter
+
+    /**
+     * @return list of filters to use
+     */
+    def filters: List[Filter] = List.empty
+
+    /**
+     * @return list of output renderers to use
+     */
+    def renderers: List[OutputRenderer]
 }

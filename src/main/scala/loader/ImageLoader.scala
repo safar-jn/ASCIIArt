@@ -1,6 +1,6 @@
 package loader
 
-import image.Image
+import model.Image
 
 /**
  * Generic prescription for all image loaders
@@ -8,7 +8,7 @@ import image.Image
 trait ImageLoader extends
 {
     /**
-     * Method that provides an Image for further processing
+     * Loads an image from external source and provides Image object for further processing
      *
      * @return loaded image
      */

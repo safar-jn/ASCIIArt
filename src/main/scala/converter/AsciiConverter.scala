@@ -1,12 +1,15 @@
 package converter
 
-import image.{Image, Pixel}
+import model.{Image, Pixel}
 
 /**
  * Generic prescription for all AsciiConverters
  */
 trait AsciiConverter
 {
+    /**
+     * List containing chars used for the resulting ASCII image
+     */
     val _set: List[Char]
 
     /**
@@ -16,7 +19,7 @@ trait AsciiConverter
      *          _set.head being darkest
      *          _set.last being brightest
      *
-     * @param pixel - original RGB pixel
+     * @param pixel original RGB pixel
      * @return char which represents converted pixel
      */
     def pixelTransform(pixel: Pixel): Char = pixel.greyscale match
@@ -27,24 +30,25 @@ trait AsciiConverter
     }
 
     /**
-     * Specifies how to transform Image into Ascii(String)
+     * Just a syntax sugar for nicer code
+     */
+    type AsciiGrid = Vector[Vector[Char]]
+    type MutableAsciiGrid = Array[Array[Char]]
+
+    /**
+     * Specifies how to transform Image into ASCII
      * Default implementation: applies pixelTransform() to all pixels in an image
      *
-     * @param img - original Image
-     * @return string which represents converted image
+     * @param img original Image
+     * @return 2D array of chars which represents converted ASCII image
      */
-    def convert(img: Image): String =
+    def convert(img: Image): AsciiGrid =
     {
-        var result: String = ""
+        val grid: MutableAsciiGrid = Array.ofDim[Char](img.height, img.width)
 
-        for(row <- img.pixelGrid)
-        {
-            for(pixel <- row)
-                result += this.pixelTransform(pixel)
+        for(y <- 0 until img.height; x <- 0 until img.width)
+            grid(y)(x) = this.pixelTransform(img.getPixel(y, x))
 
-            result += System.lineSeparator()
-        }
-
-        result
+        grid.map(_.toVector).toVector
     }
 }

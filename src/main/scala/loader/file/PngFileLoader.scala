@@ -1,9 +1,9 @@
 package loader.file
 
 /**
- * Extension to for PNG files
+ * Extension for loading PNG files
  *
- * @param path - path to the file
+ * @param path path to a image file
  */
 class PngFileLoader(path: String) extends ImageFileLoader(path)
 {

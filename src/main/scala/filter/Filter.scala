@@ -1,6 +1,6 @@
 package filter
 
-import image.{Image, Pixel}
+import model.{Image, Pixel}
 
 /**
  * Generic prescription for all filters
@@ -8,14 +8,14 @@ import image.{Image, Pixel}
 trait Filter
 {
     /**
-     * Just a syntax sugar for more readable code
+     * Just a syntax sugar for nicer code
      */
-    type PixelGrid = Array[Array[Pixel]]
+    type MutablePixelGrid = Array[Array[Pixel]]
 
     /**
-     * Applies filter to given Image
+     * Applies filter to given image
      *
-     * @param img - original image
+     * @param img original image
      * @return filtered image
      */
     def applyTo(img: Image): Image

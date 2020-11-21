@@ -1,25 +1,25 @@
 package filter
 
-import image.{Image, Pixel}
+import model.{Image, Pixel}
 
 /**
  * Filter for flipping the image
  *
- * @param axis - axis to flip by {x,y}
+ * @param axis axis to flip by {x,y}
  */
 class FlipFilter(val axis: Char) extends Filter
 {
     require(axis.toLower == 'x' || axis.toLower == 'y', "Axis must be 'x' or 'y'")
 
     /**
-     * Applies filter to given Image
+     * Applies filter to given image
      *
-     * @param img - original image
+     * @param img original image
      * @return filtered image
      */
     override def applyTo(img: Image): Image =
     {
-        val filtered: PixelGrid = Array.ofDim[Pixel](img.height, img.width)
+        val filtered: MutablePixelGrid = Array.ofDim[Pixel](img.height, img.width)
 
         for(y <- 0 until img.height; x <- 0 until img.width)
             filtered(y)(x) = axis match
@@ -28,6 +28,6 @@ class FlipFilter(val axis: Char) extends Filter
                 case 'y' => img.getPixel(y, img.width - x - 1)
             }
 
-        new Image(filtered)
+        new Image(filtered.map(_.toVector).toVector)
     }
 }

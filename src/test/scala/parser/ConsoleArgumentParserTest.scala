@@ -2,7 +2,7 @@ package parser
 
 import main.Config
 import filter._
-import writer._
+import renderer._
 import org.scalatest.FunSuite
 
 class ConsoleArgumentParserTest extends FunSuite
@@ -212,7 +212,7 @@ class ConsoleArgumentParserTest extends FunSuite
         assert(conf.filters.length == 1)
         assert(conf.filters.last.isInstanceOf[InvertFilter])
         assert(conf.writers.length == 1)
-        assert(conf.writers.last.isInstanceOf[ConsoleWriter])
+        assert(conf.writers.last.isInstanceOf[ConsoleRenderer])
 
         args = List(ImageArgument("file.jpg"), FlipArgument('x'), RotateArgument(10), InvertArgument, OutputConsoleArgument)
         conf = ConsoleArgumentParser.getConfig(args)

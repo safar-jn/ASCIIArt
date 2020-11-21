@@ -1,9 +1,9 @@
 package loader.file
 
 /**
- * Extension to for GIF files
+ * Extension for loading GIF files
  *
- * @param path - path to the file
+ * @param path path to a image file
  */
 class GifFileLoader(path: String) extends ImageFileLoader(path)
 {
