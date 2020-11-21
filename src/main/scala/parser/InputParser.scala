@@ -20,7 +20,7 @@ trait InputParser
     /**
      * @return image loader
      */
-    def loader: Option[ImageLoader]
+    def loader: ImageLoader
 
     /**
      * @return ASCII converter

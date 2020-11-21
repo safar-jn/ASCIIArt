@@ -26,7 +26,7 @@ class BrightnessFilter(val brightness: Int) extends Filter
                 gs match
                 {
                     case x if x < 0 => new Pixel(0)
-                    case x if x > 255 => new Pixel(0)
+                    case x if x > 255 => new Pixel(255)
                     case _ => new Pixel(gs)
                 }
             }

@@ -10,7 +10,7 @@ object Main extends App
 
     // ---
 
-    var img: Image = config.loader.get.load
+    var img: Image = config.loader.load
 
     for(filter <- config.filters)
         img = filter.applyTo(img)
