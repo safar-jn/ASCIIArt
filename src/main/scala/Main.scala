@@ -15,11 +15,7 @@ object Main extends App
     for(filter <- config.filters)
         img = filter.applyTo(img)
 
-    /**
-     * Just a syntax sugar for more readable code
-     */
-    type AsciiGrid = Vector[Vector[Char]]
-    val ascii: AsciiGrid = config.converter.convert(img)
+    val ascii: Vector[Vector[Char]] = config.converter.convert(img)
 
     for(renderer <- config.renderers)
         renderer.render(ascii)
