@@ -13,23 +13,25 @@ object Main extends App
 
         // ---
 
-        println(">> successfully parsed input")
+        println(">> Successfully parsed input")
 
         var img: Image = config.loader.load
 
-        println(">> successfully loaded image")
+        println(">> Successfully loaded image")
 
         for(filter <- config.filters)
             img = filter.applyTo(img)
 
-        println(">> successfully applied filters")
+        println(">> Successfully applied filters")
 
         val ascii: AsciiGrid = config.converter.convert(img)
+
+        println(">> Successfully converted to ASCII")
 
         for(renderer <- config.renderers)
             renderer.render(ascii)
 
-        println(">> successfully rendered ascii")
+        println(">> Successfully rendered ascii")
     }
     catch
     {
@@ -40,7 +42,7 @@ object Main extends App
     }
     finally
     {
-        println(">> exiting application...")
-        println(">> have a nice day :)")
+        println(">> Exiting application...")
+        println(">> Have a nice day :)")
     }
 }

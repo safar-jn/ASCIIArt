@@ -81,7 +81,7 @@ class ConsoleInputParser extends InputParser
 
             this._renderers += new FileRenderer(value.get)
         }
-        case _ => throw new UnknownArgumentException(s"Sorry, I don't recognize this: $name :(")
+        case _ => throw new UnknownArgumentException(s"Sorry, I don't recognize this argument '$name' :(")
     }
 
     /**
