@@ -9,7 +9,7 @@ import scala.collection.mutable.ListBuffer
 /**
  * Extension for parsing input in form of console arguments
  */
-object ConsoleInputParser extends InputParser
+class ConsoleInputParser extends InputParser
 {
     /**
      * Parses individual console arguments and based on that sets the option variables defined in InputParser
@@ -41,7 +41,7 @@ object ConsoleInputParser extends InputParser
         }
         case "--scale" =>
         {
-            if(!validate(value, """\d*.\d+"""))
+            if(!validate(value, """\d*.?\d+"""))
                 throw new InvalidArgumentValueException(s"'$name <scale>' : invalid scale -> $value")
 
             this._filters += new ScaleFilter(value.get.toDouble)
@@ -85,6 +85,7 @@ object ConsoleInputParser extends InputParser
     }
 
     /**
+     * Firstly clears all option variables
      * Joins arguments with their values if needed and then calls parseArg on each one
      * Before return checks if all mandatory arguments were provided
      *
@@ -93,6 +94,10 @@ object ConsoleInputParser extends InputParser
      */
     def setup(args: Array[String]): this.type =
     {
+        this._loader = None
+        this._filters.clear()
+        this._renderers.clear()
+
         var arg: Option[String] = None
 
         for (i <- args)
@@ -164,4 +169,12 @@ object ConsoleInputParser extends InputParser
      * @return list of output renderers to use
      */
     override def renderers: List[OutputRenderer] = this._renderers.toList
+}
+
+/**
+ * Helper for more convenient usage
+ */
+object ConsoleInputParser
+{
+    def apply(args: Array[String]): ConsoleInputParser = new ConsoleInputParser().setup(args)
 }
