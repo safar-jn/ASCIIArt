@@ -1,6 +1,6 @@
 package filter
 
-import model.{Image, Pixel}
+import model.{Image, Pixel, PixelGrid}
 
 /**
  * Filter for raising/decreasing brightness (greyscale value)
@@ -25,12 +25,12 @@ class BrightnessFilter(val brightness: Int) extends Filter
                 val gs: Int = img.getPixel(y, x).greyscale + this.brightness
                 gs match
                 {
-                    case x if x < 0 => new Pixel(0)
-                    case x if x > 255 => new Pixel(255)
-                    case _ => new Pixel(gs)
+                    case x if x < 0 => Pixel(0)
+                    case x if x > 255 => Pixel(255)
+                    case _ => Pixel(gs)
                 }
             }
 
-        new Image(filtered.map(_.toVector).toVector)
+        Image(PixelGrid(filtered.map(_.toVector).toVector))
     }
 }

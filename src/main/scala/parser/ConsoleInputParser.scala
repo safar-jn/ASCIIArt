@@ -4,7 +4,6 @@ import filter.{BrightnessFilter, Filter, FlipFilter, InvertFilter, RotateFilter,
 import loader.ImageLoader
 import loader.file.{GifFileLoader, JpgFileLoader, PngFileLoader}
 import renderer.{ConsoleRenderer, FileRenderer, OutputRenderer}
-
 import scala.collection.mutable.ListBuffer
 
 /**
@@ -23,65 +22,66 @@ object ConsoleInputParser extends InputParser
         case "--image" =>
         {
             if(!validate(value, """^(?:(?:(?:\w:)?(?:\\|\/)?)|(?:\\\\))?(?:[^\\\/:<>|*?"]+(?:\\|\/)?)*$"""))
-                throw InvalidArgumentValueException(s"'$name <path>' : invalid path -> $value")
+                throw new InvalidArgumentValueException(s"'$name <path>' : invalid path -> $value")
 
             value.get match
             {
                 case x if x.endsWith(".jpg") || x.endsWith(".jpeg") => this._loader = Some(new JpgFileLoader(value.get))
                 case x if x.endsWith(".png") => this._loader = Some(new PngFileLoader(value.get))
                 case x if x.endsWith(".gif") => this._loader = Some(new GifFileLoader(value.get))
-                case _ => throw InvalidArgumentValueException(s"'$name <path>' : unsupported file type -> $value")
+                case _ => throw new InvalidArgumentValueException(s"'$name <path>' : unsupported file type -> $value")
             }
         }
         case "--rotate" =>
         {
             if(!validate(value, """(\+|-)?[\d]+"""))
-                throw InvalidArgumentValueException(s"'$name <degrees>' : invalid degrees -> $value")
+                throw new InvalidArgumentValueException(s"'$name <degrees>' : invalid degrees -> $value")
 
             this._filters += new RotateFilter(value.get.toInt)
         }
         case "--scale" =>
         {
             if(!validate(value, """\d*.\d+"""))
-                throw InvalidArgumentValueException(s"'$name <scale>' : invalid scale -> $value")
+                throw new InvalidArgumentValueException(s"'$name <scale>' : invalid scale -> $value")
 
             this._filters += new ScaleFilter(value.get.toDouble)
         }
         case "--invert" =>
         {
             if(value.isDefined)
-                throw InvalidArgumentValueException(s"$name can't have a value")
+                throw new InvalidArgumentValueException(s"$name can't have a value")
 
             this._filters += new InvertFilter
         }
         case "--flip" =>
         {
             if(!validate(value, """(?i)[xy]"""))
-                throw InvalidArgumentValueException(s"'$name <axis>' : invalid axis -> $value")
+                throw new InvalidArgumentValueException(s"'$name <axis>' : invalid axis -> $value")
 
             this._filters += new FlipFilter(value.get(0))
         }
         case "--brightness" =>
         {
             if(!validate(value, """(\+|-)?[\d]+"""))
-                throw InvalidArgumentValueException(s"'$name <brightness>' : invalid brightness -> $value")
+                throw new InvalidArgumentValueException(s"'$name <brightness>' : invalid brightness -> $value")
 
             this._filters += new BrightnessFilter(value.get.toInt)
         }
         case "--output-console" =>
         {
             if(value.isDefined)
-                throw InvalidArgumentValueException(s"$name can't have a value")
+                throw new InvalidArgumentValueException(s"$name can't have a value")
 
             this._renderers += new ConsoleRenderer
         }
         case "--output-file" =>
         {
             if(!validate(value, """^(?:(?:(?:\w:)?(?:\\|\/)?)|(?:\\\\))?(?:[^\\\/:<>|*?"]+(?:\\|\/)?)*$"""))
-                throw InvalidArgumentValueException(s"'$name <path>' : invalid path -> $value")
+                throw new InvalidArgumentValueException(s"'$name <path>' : invalid path -> $value")
 
             this._renderers += new FileRenderer(value.get)
         }
+        case _ => throw new UnknownArgumentException(s"Sorry, I don't recognize this: $name :(")
     }
 
     /**
@@ -114,15 +114,14 @@ object ConsoleInputParser extends InputParser
                 arg = Some(i.toLowerCase)
         }
 
-        // tohle podle me bude broken kdyz bude posledni argument s value -> otestovat
         if (arg.isDefined)
             this.parseArg(arg.get)
 
         if(this._loader.isEmpty)
-            throw MissingMandatoryArgumentException("'--image <path>'")
+            throw new MissingMandatoryArgumentException("'--image <path>'")
 
         if(this._renderers.isEmpty)
-            throw MissingMandatoryArgumentException("'--output-file <path>' & '--output-console' -> one is mandatory")
+            throw new MissingMandatoryArgumentException("'--output-file <path>' & '--output-console' -> one is mandatory")
 
         this
     }

@@ -1,91 +1,135 @@
 package filter
 
-import model.{Image, Pixel}
+import model.{Image, Pixel, PixelGrid}
 import org.scalatest.FunSuite
 
 class FlipFilterTest extends FunSuite
 {
-    val imgEven: Image = new Image(
-        Vector(
-            Vector(new Pixel(1), new Pixel(2)),
-            Vector(new Pixel(3), new Pixel(4))
+    val imgEven: Image = Image(
+        PixelGrid(
+            Vector(
+                Vector(Pixel(1), Pixel(2)),
+                Vector(Pixel(3), Pixel(4))
+            )
         )
     )
-    val imgOdd: Image = new Image(
-        Vector(
-            Vector(new Pixel(1), new Pixel(2), new Pixel(3)),
-            Vector(new Pixel(4), new Pixel(5), new Pixel(6)),
-            Vector(new Pixel(7), new Pixel(8), new Pixel(9))
+    val imgOdd: Image = Image(
+        PixelGrid(
+            Vector(
+                Vector(Pixel(1), Pixel(2), Pixel(3)),
+                Vector(Pixel(4), Pixel(5), Pixel(6)),
+                Vector(Pixel(7), Pixel(8), Pixel(9))
+            )
         )
     )
     val flipX: FlipFilter = new FlipFilter('x')
     val flipY: FlipFilter = new FlipFilter('y')
 
-    test("__flip_valid_x_even__")
+    test("__flip_valid_min__")
     {
-        val res: Image = new Image(
-            Vector(
-                Vector(new Pixel(3), new Pixel(4)),
-                Vector(new Pixel(1), new Pixel(2))
+        val i1: Image = Image(
+            PixelGrid(
+                Vector(Vector(Pixel(1)))
+            )
+        )
+        val i2: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector(Pixel(1), Pixel(2), Pixel(3))
+                )
+            )
+        )
+        val i3: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector(Pixel(1)),
+                    Vector(Pixel(2)),
+                    Vector(Pixel(3))
+                )
             )
         )
 
-        assert(flipX.applyTo(imgEven) == res)
+        assert(flipX.applyTo(i1) == i1)
+        assert(flipY.applyTo(i1) == i1)
+        assert(flipX.applyTo(i2) == i2)
+        assert(flipY.applyTo(i3) == i3)
+    }
+
+    test("__flip_valid_x_even__")
+    {
+        val filtered: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector(Pixel(3), Pixel(4)),
+                    Vector(Pixel(1), Pixel(2))
+                )
+            )
+        )
+
+        assert(flipX.applyTo(imgEven) == filtered)
         assert(flipX.applyTo(flipX.applyTo(imgEven)) == imgEven)
     }
 
     test("__flip_valid_x_odd__")
     {
-        val res: Image = new Image(
-            Vector(
-                Vector(new Pixel(7), new Pixel(8), new Pixel(9)),
-                Vector(new Pixel(4), new Pixel(5), new Pixel(6)),
-                Vector(new Pixel(1), new Pixel(2), new Pixel(3))
+        val filtered: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector(Pixel(7), Pixel(8), Pixel(9)),
+                    Vector(Pixel(4), Pixel(5), Pixel(6)),
+                    Vector(Pixel(1), Pixel(2), Pixel(3))
+                )
             )
         )
 
-        assert(flipX.applyTo(imgOdd) == res)
+        assert(flipX.applyTo(imgOdd) == filtered)
         assert(flipX.applyTo(flipX.applyTo(imgOdd)) == imgOdd)
     }
 
     test("__flip_valid_y_even__")
     {
-        val res: Image = new Image(
-            Vector(
-                Vector(new Pixel(2), new Pixel(1)),
-                Vector(new Pixel(4), new Pixel(3))
+        val filtered: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector(Pixel(2), Pixel(1)),
+                    Vector(Pixel(4), Pixel(3))
+                )
             )
         )
 
-        assert(flipY.applyTo(imgEven) == res)
+        assert(flipY.applyTo(imgEven) == filtered)
         assert(flipY.applyTo(flipY.applyTo(imgEven)) == imgEven)
     }
 
     test("__flip_valid_y_odd__")
     {
-        val res: Image = new Image(
-            Vector(
-                Vector( new Pixel(3), new Pixel(2),new Pixel(1)),
-                Vector( new Pixel(6), new Pixel(5),new Pixel(4)),
-                Vector( new Pixel(9), new Pixel(8),new Pixel(7))
+        val filtered: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector( Pixel(3), Pixel(2),Pixel(1)),
+                    Vector( Pixel(6), Pixel(5),Pixel(4)),
+                    Vector( Pixel(9), Pixel(8),Pixel(7))
+                )
             )
         )
 
-        assert(flipY.applyTo(imgOdd) == res)
+        assert(flipY.applyTo(imgOdd) == filtered)
         assert(flipY.applyTo(flipY.applyTo(imgOdd)) == imgOdd)
     }
 
     test("__flip_valid_xy__")
     {
-        val res: Image = new Image(
-            Vector(
-                Vector(new Pixel(4), new Pixel(3)),
-                Vector(new Pixel(2), new Pixel(1))
+        val filtered: Image = Image(
+            PixelGrid(
+                Vector(
+                    Vector(Pixel(4), Pixel(3)),
+                    Vector(Pixel(2), Pixel(1))
+                )
             )
         )
 
-        assert(flipX.applyTo(flipY.applyTo(imgEven)) == res)
-        assert(flipY.applyTo(flipX.applyTo(imgEven)) == res)
+        assert(flipX.applyTo(flipY.applyTo(imgEven)) == filtered)
+        assert(flipY.applyTo(flipX.applyTo(imgEven)) == filtered)
         assert(flipX.applyTo(flipY.applyTo(flipY.applyTo(flipX.applyTo(imgEven)))) == imgEven)
         assert(flipY.applyTo(flipX.applyTo(flipX.applyTo(flipY.applyTo(imgEven)))) == imgEven)
     }

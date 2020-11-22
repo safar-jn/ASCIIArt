@@ -1,5 +1,7 @@
 package renderer
 
+import model.AsciiGrid
+
 /**
  * Extension for writing into console
  */
@@ -12,6 +14,6 @@ class ConsoleRenderer extends OutputRenderer
      */
     override def render(asciiGrid: AsciiGrid): Unit =
     {
-        print(asciiGrid.map(_.mkString + System.lineSeparator).mkString)
+        print(this.stringify(asciiGrid))
     }
 }

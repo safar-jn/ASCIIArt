@@ -1,6 +1,7 @@
 package renderer
 
 import java.io.{BufferedWriter, File, FileWriter}
+import model.AsciiGrid
 
 /**
  * Extension for writing into file
@@ -9,6 +10,8 @@ import java.io.{BufferedWriter, File, FileWriter}
  */
 class FileRenderer(val path: String) extends OutputRenderer
 {
+    require(path.nonEmpty, "Path to an output file must be set")
+
     /**
      * Writes the final grid of ASCII chars into a file
      *
@@ -20,7 +23,7 @@ class FileRenderer(val path: String) extends OutputRenderer
         val fw: FileWriter = new FileWriter(file)
         val bw: BufferedWriter = new BufferedWriter(fw)
 
-        bw.write(asciiGrid.map(_.mkString + System.lineSeparator).mkString)
+        bw.write(this.stringify(asciiGrid))
         bw.close()
     }
 }

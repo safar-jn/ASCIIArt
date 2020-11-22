@@ -1,6 +1,6 @@
 package filter
 
-import model.{Image, Pixel}
+import model.{Image, Pixel, PixelGrid}
 
 /**
  * Filter for rotating the image
@@ -20,7 +20,7 @@ class RotateFilter(val degrees: Int) extends Filter
     override def applyTo(img: Image): Image =
     {
         // 0 -> return | 1 -> 90deg right | 2 -> 180deg | 3 -> 90deg left
-        val direction: Int = degrees / 90 match
+        val direction: Int = this.degrees / 90 match
         {
             case x if x % 4 == 0 => return img
             case x if x < 0 => 4 + (x % 4)
@@ -46,6 +46,6 @@ class RotateFilter(val degrees: Int) extends Filter
                 case 3 => img.getPixel(x, height - y - 1)
             }
 
-        new Image(filtered.map(_.toVector).toVector)
+        Image(PixelGrid(filtered.map(_.toVector).toVector))
     }
 }

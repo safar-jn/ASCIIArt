@@ -1,36 +1,54 @@
 package filter
 
-import model.{Image, Pixel}
+import model.{Image, Pixel, PixelGrid}
 import org.scalatest.FunSuite
 
 class RotateFilterTest extends FunSuite
 {
-    val img_0: Image = new Image(
-        Vector(
-            Vector(new Pixel(1), new Pixel(2), new Pixel(3)),
-            Vector(new Pixel(4), new Pixel(5), new Pixel(6))
+    val img_0: Image = Image(
+        PixelGrid(
+            Vector(
+                Vector(Pixel(1), Pixel(2), Pixel(3)),
+                Vector(Pixel(4), Pixel(5), Pixel(6))
+            )
         )
     )
-    val img_90: Image = new Image(
-        Vector(
-            Vector(new Pixel(4), new Pixel(1)),
-            Vector(new Pixel(5), new Pixel(2)),
-            Vector(new Pixel(6), new Pixel(3))
+    val img_90: Image = Image(
+        PixelGrid(
+            Vector(
+                Vector(Pixel(4), Pixel(1)),
+                Vector(Pixel(5), Pixel(2)),
+                Vector(Pixel(6), Pixel(3))
+            )
         )
     )
-    val img_180: Image = new Image(
-        Vector(
-            Vector(new Pixel(6), new Pixel(5), new Pixel(4)),
-            Vector(new Pixel(3), new Pixel(2), new Pixel(1))
+    val img_180: Image = Image(
+        PixelGrid(
+            Vector(
+                Vector(Pixel(6), Pixel(5), Pixel(4)),
+                Vector(Pixel(3), Pixel(2), Pixel(1))
+            )
         )
     )
-    val img_270: Image = new Image(
-        Vector(
-            Vector(new Pixel(3), new Pixel(6)),
-            Vector(new Pixel(2), new Pixel(5)),
-            Vector(new Pixel(1), new Pixel(4))
+    val img_270: Image = Image(
+        PixelGrid(
+            Vector(
+                Vector(Pixel(3), Pixel(6)),
+                Vector(Pixel(2), Pixel(5)),
+                Vector(Pixel(1), Pixel(4))
+            )
         )
     )
+    
+    test("__rotate_valid_min__")
+    {
+        val img: Image = Image(PixelGrid(Vector(Vector(Pixel(1)))))
+        assert(new RotateFilter(0).applyTo(img) == img)
+        assert(new RotateFilter(90).applyTo(img) == img)
+        assert(new RotateFilter(180).applyTo(img) == img)
+        assert(new RotateFilter(270).applyTo(img) == img)
+        assert(new RotateFilter(360).applyTo(img) == img)
+    }
 
     test("__rotate_valid_positive_deg__")
     {

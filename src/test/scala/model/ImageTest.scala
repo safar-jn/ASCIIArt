@@ -4,14 +4,14 @@ import org.scalatest.FunSuite
 
 class ImageTest extends FunSuite
 {
-    val pixelGrid: Vector[Vector[Pixel]] = Vector(
-        Vector(new Pixel(1), new Pixel(2), new Pixel(3)),
-        Vector(new Pixel(4), new Pixel(5), new Pixel(6))
+    val grid: Vector[Vector[Pixel]] = Vector(
+        Vector(Pixel(1), Pixel(2), Pixel(3)),
+        Vector(Pixel(4), Pixel(5), Pixel(6))
     )
 
     test("__image_valid_landscape_")
     {
-        val img: Image = new Image(pixelGrid)
+        val img: Image = Image(PixelGrid(grid))
 
         assert(img.height == 2)
         assert(img.width == 3)
@@ -19,16 +19,14 @@ class ImageTest extends FunSuite
         var i: Int = 1
         for(y <- 0 until img.height; x <- 0 until img.width)
         {
-            assert(img.getPixel(y, x) == new Pixel(i))
+            assert(img.getPixel(y, x) == Pixel(i))
             i += 1
         }
     }
 
     test("__image_valid_square__")
     {
-        val img: Image = new Image(
-            pixelGrid :+ Vector(new Pixel(7), new Pixel(8), new Pixel(9))
-        )
+        val img: Image = Image(PixelGrid(grid :+ Vector(Pixel(7), Pixel(8), Pixel(9))))
 
         assert(img.height == 3)
         assert(img.width == 3)
@@ -36,17 +34,19 @@ class ImageTest extends FunSuite
         var i: Int = 1
         for(y <- 0 until img.height; x <- 0 until img.width)
         {
-            assert(img.getPixel(y, x) == new Pixel(i))
+            assert(img.getPixel(y, x) == Pixel(i))
             i += 1
         }
     }
 
     test("__image_valid_portrait__")
     {
-        val img: Image = new Image(
-            pixelGrid ++ Vector(
-                Vector(new Pixel(7), new Pixel(8), new Pixel(9)),
-                Vector(new Pixel(10), new Pixel(11), new Pixel(12))
+        val img: Image = Image(
+            PixelGrid(
+                grid ++ Vector(
+                    Vector(Pixel(7), Pixel(8), Pixel(9)),
+                    Vector(Pixel(10), Pixel(11), Pixel(12))
+                )
             )
         )
 
@@ -56,27 +56,21 @@ class ImageTest extends FunSuite
         var i: Int = 1
         for(y <- 0 until img.height; x <- 0 until img.width)
         {
-            assert(img.getPixel(y, x) == new Pixel(i))
+            assert(img.getPixel(y, x) == Pixel(i))
             i += 1
         }
     }
 
-    test("__image_invalid__")
+    test("__image_equality__")
     {
-        assertThrows[IllegalArgumentException](new Image(Vector.empty))
-        assertThrows[IllegalArgumentException](new Image(Vector(Vector.empty)))
-    }
-
-    test("__image_equal__")
-    {
-        val i1: Image = new Image(pixelGrid)
-        var i2: Image = new Image(pixelGrid)
+        val i1: Image = Image(PixelGrid(grid))
+        var i2: Image = Image(PixelGrid(grid))
         assert(i1 == i2)
 
-        i2 = new Image(pixelGrid :+ Vector(new Pixel(0), new Pixel(0), new Pixel(0)))
+        i2 = Image(PixelGrid(grid :+ Vector(Pixel(0), Pixel(0), Pixel(0))))
         assert(i1 != i2)
 
-        i2 = new Image(pixelGrid.reverse)
+        i2 = Image(PixelGrid(grid.reverse))
         assert(i1 != i2)
     }
 }

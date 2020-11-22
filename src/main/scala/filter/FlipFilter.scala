@@ -1,6 +1,6 @@
 package filter
 
-import model.{Image, Pixel}
+import model.{Image, Pixel, PixelGrid}
 
 /**
  * Filter for flipping the image
@@ -22,12 +22,12 @@ class FlipFilter(val axis: Char) extends Filter
         val filtered: MutablePixelGrid = Array.ofDim[Pixel](img.height, img.width)
 
         for(y <- 0 until img.height; x <- 0 until img.width)
-            filtered(y)(x) = axis match
+            filtered(y)(x) = this.axis match
             {
                 case 'x' => img.getPixel(img.height - y - 1, x)
                 case 'y' => img.getPixel(y, img.width - x - 1)
             }
 
-        new Image(filtered.map(_.toVector).toVector)
+        Image(PixelGrid(filtered.map(_.toVector).toVector))
     }
 }

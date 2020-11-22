@@ -1,16 +1,16 @@
-package converter
+package asciifier
 
-import model.{Image, Pixel}
+import model.{Pixel, Image, AsciiGrid}
 
 /**
  * Generic prescription for all AsciiConverters
  */
-trait AsciiConverter
+trait Asciifier
 {
     /**
      * List containing chars used for the resulting ASCII image
      */
-    val _set: List[Char]
+    val charset: List[Char]
 
     /**
      * Main logic used for transforming pixels into chars
@@ -24,15 +24,14 @@ trait AsciiConverter
      */
     def pixelTransform(pixel: Pixel): Char = pixel.greyscale match
     {
-        case x if x <= 0 => _set.head
-        case x if x >= 255 => _set.last
-        case _ => _set((_set.length * pixel.greyscale / 255).ceil.toInt)
+        case x if x <= 0 => this.charset.head
+        case x if x >= 255 => this.charset.last
+        case _ => this.charset((this.charset.length * pixel.greyscale / 255).ceil.toInt)
     }
 
     /**
      * Just a syntax sugar for nicer code
      */
-    type AsciiGrid = Vector[Vector[Char]]
     type MutableAsciiGrid = Array[Array[Char]]
 
     /**
@@ -49,6 +48,6 @@ trait AsciiConverter
         for(y <- 0 until img.height; x <- 0 until img.width)
             grid(y)(x) = this.pixelTransform(img.getPixel(y, x))
 
-        grid.map(_.toVector).toVector
+        AsciiGrid(grid.map(_.toVector).toVector)
     }
 }

@@ -1,6 +1,6 @@
 package filter
 
-import model.{Image, Pixel}
+import model.{Image, Pixel, PixelGrid}
 
 /**
  * Filter for inverting the image (255 - greyscale)
@@ -18,8 +18,8 @@ class InvertFilter extends Filter
         val filtered: MutablePixelGrid = Array.ofDim[Pixel](img.height, img.width)
 
         for(y <- 0 until img.height; x <- 0 until img.width)
-            filtered(y)(x) = new Pixel(255 - img.getPixel(y, x).greyscale)
+            filtered(y)(x) = Pixel(255 - img.getPixel(y, x).greyscale)
 
-        new Image(filtered.map(_.toVector).toVector)
+        Image(PixelGrid(filtered.map(_.toVector).toVector))
     }
 }

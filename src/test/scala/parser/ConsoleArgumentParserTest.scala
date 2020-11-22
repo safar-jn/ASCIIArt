@@ -1,3 +1,8 @@
+/**
+ * OTESTOVAT SETUP poradne!!! -> podle me bude broken kdyz bude posledni argument s value -> otestovat
+ */
+
+
 //package parser
 //
 //import main.Config

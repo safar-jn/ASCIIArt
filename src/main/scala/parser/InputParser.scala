@@ -1,22 +1,22 @@
 package parser
 
-import converter.{AsciiConverter, DetailAsciiConverter}
+import asciifier.{Asciifier, DetailAsciifier}
 import filter.Filter
 import loader.ImageLoader
 import renderer.OutputRenderer
+
+/**
+ * Additional input exceptions
+ */
+final class UnknownArgumentException(msg: String = "") extends RuntimeException(msg)
+final class InvalidArgumentValueException(msg: String = "") extends RuntimeException(msg)
+final class MissingMandatoryArgumentException(msg: String = "") extends RuntimeException(msg)
 
 /**
  * Generic prescription for all input parsers
  */
 trait InputParser
 {
-    /**
-     * Additional input exceptions
-     */
-    final case class UnknownArgumentException(msg: String = "") extends RuntimeException(msg)
-    final case class InvalidArgumentValueException(msg: String = "") extends RuntimeException(msg)
-    final case class MissingMandatoryArgumentException(msg: String = "") extends RuntimeException(msg)
-
     /**
      * @return image loader
      */
@@ -25,7 +25,7 @@ trait InputParser
     /**
      * @return ASCII converter
      */
-    def converter: AsciiConverter = new DetailAsciiConverter
+    def converter: Asciifier = new DetailAsciifier
 
     /**
      * @return list of filters to use

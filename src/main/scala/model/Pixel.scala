@@ -5,15 +5,22 @@ package model
  * r,g,b are filled only for colored pixels
  *  (note: only uses RGB, because other color models, like CMYK, can be converted into RGB)
  */
-class Pixel private(val greyscale: Int, val r: Option[Int], val g: Option[Int], val b: Option[Int])
+case class Pixel(r: Option[Int], g: Option[Int], b: Option[Int], greyscale: Int)
 {
     require(greyscale >= 0 && greyscale <= 255, "Greyscale must be in range <0;255>")
 
+    /**
+     * If one of the RGB values is set, then require all of them and check if greyscale is correct
+     */
     if(r.isDefined || g.isDefined || b.isDefined)
     {
-        require(r.get >= 0 && r.get <= 255, "RGB (red) values must be in range <0;255>")
-        require(g.get >= 0 && g.get <= 255, "RGB (green) values must be in range <0;255>")
-        require(b.get >= 0 && b.get <= 255, "RGB (blue) values must be in range <0;255>")
+        require(r.isDefined && r.get >= 0 && r.get <= 255, "RGB (red) values must be in range <0;255>")
+        require(g.isDefined && g.get >= 0 && g.get <= 255, "RGB (green) values must be in range <0;255>")
+        require(b.isDefined && b.get >= 0 && b.get <= 255, "RGB (blue) values must be in range <0;255>")
+        require(
+            greyscale == ((0.3 * r.get) + (0.59 * g.get) + (0.11 * b.get)).round.toInt,
+            "Greyscale value doesn't correspond with RGB values"
+        )
     }
 
     /**
@@ -21,7 +28,7 @@ class Pixel private(val greyscale: Int, val r: Option[Int], val g: Option[Int], 
      *
      * @param greyscale greyscale value of a pixel
      */
-    def this(greyscale: Int) = this(greyscale, None, None, None)
+    def this(greyscale: Int) = this(None, None, None, greyscale)
 
     /**
      * Auxiliary constructor for creating pixels using RGB
@@ -32,25 +39,26 @@ class Pixel private(val greyscale: Int, val r: Option[Int], val g: Option[Int], 
      * @param b blue
      */
     def this(r: Int, g: Int, b: Int) =
-        this(((0.3 * r) + (0.59 * g) + (0.11 * b)).round.toInt, Some(r), Some(g), Some(b))
+        this(Some(r), Some(g), Some(b), ((0.3 * r) + (0.59 * g) + (0.11 * b)).round.toInt)
+}
+
+object Pixel
+{
+    /**
+     * Overloaded apply for creating only greyscale pixels
+     *
+     * @param greyscale greyscale value of a pixel
+     * @return new greyscale pixel
+     */
+    def apply(greyscale: Int): Pixel = new Pixel(greyscale)
 
     /**
-     * Helper for comparing two pixels
-     *  if both are colored compares all values (r, g, b, greyscale)
-     *  otherwise compares only greyscale values
+     * Overloaded apply for creating RGB pixels
      *
-     * @param pixel object
-     * @return true if two pixel have same values
+     * @param r red
+     * @param g green
+     * @param b blue
+     * @return new RGB pixel
      */
-    override def equals(pixel: Any): Boolean = pixel match
-    {
-        case p: Pixel =>
-        {
-            if(p.r.isDefined && this.r.isDefined)
-                p.r.get == this.r.get && p.g.get == this.g.get && p.b.get == this.b.get && p.greyscale == this.greyscale
-            else
-                p.greyscale == this.greyscale
-        }
-        case _ => false
-    }
+    def apply(r: Int, g: Int, b: Int): Pixel = new Pixel(r, g, b)
 }
