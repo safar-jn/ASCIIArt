@@ -75,9 +75,9 @@ class AsciiGridTest extends FunSuite
         assert(as1 == as2)
 
         as2 = AsciiGrid(grid :+ Vector('c', 'd'))
-        assert(as1 == as2)
+        assert(as1 != as2)
 
-        as2 = AsciiGrid(grid.reverse)
-        assert(as1 == as2)
+        as2 = AsciiGrid(Vector(grid(0).reverse))
+        assert(as1 != as2)
     }
 }

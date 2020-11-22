@@ -77,7 +77,7 @@ class PixelGridTest extends FunSuite
         px2 = PixelGrid(grid :+ Vector(Pixel(0), Pixel(0)))
         assert(px1 != px2)
 
-        px2 = PixelGrid(grid.reverse)
+        px2 = PixelGrid(Vector(grid(0).reverse))
         assert(px1 != px2)
     }
 }
