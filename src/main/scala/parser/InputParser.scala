@@ -1,6 +1,6 @@
 package parser
 
-import asciifier.{Asciifier, DetailAsciifier}
+import asciifier.{Asciifier, DetailAsciifier, SimpleAsciifier}
 import filter.Filter
 import loader.ImageLoader
 import renderer.OutputRenderer
@@ -25,7 +25,7 @@ trait InputParser
     /**
      * @return ASCII converter
      */
-    def converter: Asciifier = new DetailAsciifier
+    def converter: Asciifier = new SimpleAsciifier
 
     /**
      * @return list of filters to use
