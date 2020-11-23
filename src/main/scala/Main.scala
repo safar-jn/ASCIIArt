@@ -22,7 +22,7 @@ object Main extends App
         for(filter <- config.filters)
             img = filter.applyTo(img)
 
-        println(">> Successfully applied filters")
+        println(s">> Successfully applied ${config.filters.length} filters")
 
         val ascii: AsciiGrid = config.converter.convert(img)
 
@@ -31,7 +31,7 @@ object Main extends App
         for(renderer <- config.renderers)
             renderer.render(ascii)
 
-        println(">> Successfully rendered ascii")
+        println(s">> Successfully rendered ascii to ${config.renderers.length} outputs")
     }
     catch
     {

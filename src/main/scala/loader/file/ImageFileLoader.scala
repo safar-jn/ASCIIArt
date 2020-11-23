@@ -39,7 +39,7 @@ abstract class ImageFileLoader(val path: String) extends ImageLoader
 
         if(!file.exists || !file.isFile)
             throw new FileDoesNotExistException(
-                s"Sorry, this file doesn't exist -> ${new File(".").getCanonicalPath}/${this.path}")
+                s"Sorry, this file doesn't exist -> ${this.path}")
 
         val bufferedImg: BufferedImage = ImageIO.read(file)
         val pxGrid: MutablePixelGrid = Array.ofDim[Pixel](bufferedImg.getHeight, bufferedImg.getWidth)
