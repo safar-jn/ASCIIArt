@@ -3,7 +3,6 @@ package loader.file
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
-import java.nio.file.Paths
 
 import model.{Image, Pixel, PixelGrid}
 import javax.imageio.{IIOException, ImageIO}

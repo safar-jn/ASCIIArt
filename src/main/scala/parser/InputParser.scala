@@ -1,6 +1,6 @@
 package parser
 
-import asciifier.{Asciifier, DetailAsciifier, SimpleAsciifier}
+import asciifier.{Asciifier, SimpleAsciifier}
 import filter.Filter
 import loader.ImageLoader
 import renderer.OutputRenderer
