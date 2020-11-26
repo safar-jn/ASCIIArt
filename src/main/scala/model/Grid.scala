@@ -28,5 +28,5 @@ trait Grid
      * @param x - col
      * @return pixel at (y,x) position
      */
-    def apply(y: Int, x: Int): Any = grid(y)(x)
+    def apply(y: Int, x: Int): Any = this.grid(y)(x)
 }

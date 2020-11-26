@@ -5,7 +5,7 @@ package model
  *
  * @param grid 2D vector of chars
  */
-case class AsciiGrid(override val grid: Vector[Vector[Char]]) extends Grid
+case class AsciiGrid(grid: Vector[Vector[Char]]) extends Grid
 {
     /**
      * Returns pixel at given position

@@ -54,6 +54,15 @@ class PixelGridTest extends FunSuite
         }
     }
 
+    test("__ascii_grid_apply__")
+    {
+        val pxGrid: PixelGrid = PixelGrid(grid :+ Vector(Pixel(3), Pixel(4)))
+        assert(pxGrid(0, 0) == Pixel(1))
+        assert(pxGrid(0, 1) == Pixel(2))
+        assert(pxGrid(1, 0) == Pixel(3))
+        assert(pxGrid(1, 1) == Pixel(4))
+    }
+
     test("__pixel_grid_invalid__")
     {
         assertThrows[IllegalArgumentException](PixelGrid(Vector.empty))
@@ -79,5 +88,11 @@ class PixelGridTest extends FunSuite
 
         px2 = PixelGrid(Vector(grid(0).reverse))
         assert(px1 != px2)
+    }
+
+    test("__pixel_grid_unapply__")
+    {
+        val pxGrid: PixelGrid = PixelGrid(grid)
+        assert(PixelGrid.unapply(pxGrid).get == grid)
     }
 }

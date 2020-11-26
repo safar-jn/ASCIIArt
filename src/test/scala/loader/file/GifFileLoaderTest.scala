@@ -30,4 +30,10 @@ class GifFileLoaderTest extends FunSuite
         assertThrows[IllegalArgumentException](new GifFileLoader("""C:\file.txt"""))
         assertThrows[FileDoesNotExistException](new GifFileLoader("""asdf.gif""").load)
     }
+
+    test("__file_loader_FileDoesNotExistException__")
+    {
+        // without this, code coverage is very poor
+        assert((new FileDoesNotExistException).getMessage == "")
+    }
 }

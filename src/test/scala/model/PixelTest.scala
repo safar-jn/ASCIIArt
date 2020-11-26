@@ -59,4 +59,13 @@ class PixelTest extends FunSuite
         assert(p1.greyscale == p2.greyscale)
         assert(p1 != p2)
     }
+
+    test("__pixel_unapply__")
+    {
+        var px: Pixel = Pixel(1)
+        assert(Pixel.unapply(px).get == (None, None, None, 1))
+
+        px = Pixel(1, 1, 1)
+        assert(Pixel.unapply(px).get == (Some(1), Some(1), Some(1), 1))
+    }
 }

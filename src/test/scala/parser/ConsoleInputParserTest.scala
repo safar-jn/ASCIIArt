@@ -1,5 +1,6 @@
 package parser
 
+import asciifier.SimpleAsciifier
 import filter._
 import loader.file._
 import org.scalatest.FunSuite
@@ -214,6 +215,7 @@ class ConsoleInputParserTest extends FunSuite
         parser.setup(args.toArray)
 
         assert(parser.loader.isInstanceOf[PngFileLoader])
+        assert(parser.converter.isInstanceOf[SimpleAsciifier])
         assert(parser.filters.length == 2)
         assert(parser.filters.head.isInstanceOf[InvertFilter])
         assert(parser.filters.last.isInstanceOf[FlipFilter])
@@ -223,6 +225,7 @@ class ConsoleInputParserTest extends FunSuite
         parser.setup((args ++ List("--output-file", "out.txt", "--rotate", "-90")).toArray)
 
         assert(parser.loader.isInstanceOf[PngFileLoader])
+        assert(parser.converter.isInstanceOf[SimpleAsciifier])
         assert(parser.filters.length == 3)
         assert(parser.filters.head.isInstanceOf[InvertFilter])
         assert(parser.filters.tail.head.isInstanceOf[FlipFilter])
@@ -263,5 +266,27 @@ class ConsoleInputParserTest extends FunSuite
 
         args = List("--output-console", "--output-file", "out.txt")
         assertThrows[MissingMandatoryArgumentException](parser.setup(args.toArray))
+    }
+
+    test("__console_input_parser_apply__")
+    {
+        val args: List[String] = List("--image", "file.png", "--output-console", "--invert", "--flip", "x")
+        val parser: InputParser = ConsoleInputParser(args.toArray)
+
+        assert(parser.loader.isInstanceOf[PngFileLoader])
+        assert(parser.converter.isInstanceOf[SimpleAsciifier])
+        assert(parser.filters.length == 2)
+        assert(parser.filters.head.isInstanceOf[InvertFilter])
+        assert(parser.filters.last.isInstanceOf[FlipFilter])
+        assert(parser.renderers.length == 1)
+        assert(parser.renderers.last.isInstanceOf[ConsoleRenderer])
+    }
+
+    test("__input_parser_exceptions__")
+    {
+        // without this, code coverage is very poor
+        assert((new UnknownArgumentException).getMessage == "")
+        assert((new InvalidArgumentValueException).getMessage == "")
+        assert((new MissingMandatoryArgumentException).getMessage == "")
     }
 }

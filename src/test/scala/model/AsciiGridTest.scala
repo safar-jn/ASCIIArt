@@ -54,6 +54,15 @@ class AsciiGridTest extends FunSuite
         }
     }
 
+    test("__ascii_grid_apply__")
+    {
+        val asciiGrid: AsciiGrid = AsciiGrid(grid :+ Vector('c', 'd'))
+        assert(asciiGrid(0, 0) == 'a')
+        assert(asciiGrid(0, 1) == 'b')
+        assert(asciiGrid(1, 0) == 'c')
+        assert(asciiGrid(1, 1) == 'd')
+    }
+
     test("__ascii_grid_invalid__")
     {
         assertThrows[IllegalArgumentException](AsciiGrid(Vector.empty))
@@ -79,5 +88,11 @@ class AsciiGridTest extends FunSuite
 
         as2 = AsciiGrid(Vector(grid(0).reverse))
         assert(as1 != as2)
+    }
+    
+    test("__ascii_grid_unapply__")
+    {
+        val asciiGrid: AsciiGrid = AsciiGrid(grid)
+        assert(AsciiGrid.unapply(asciiGrid).get == grid)
     }
 }

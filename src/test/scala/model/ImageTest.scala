@@ -61,6 +61,21 @@ class ImageTest extends FunSuite
         }
     }
 
+    test("__image_getPixel__")
+    {
+        val img: Image = Image(PixelGrid(grid :+ Vector(Pixel(7), Pixel(8), Pixel(9))))
+        assert(img.getPixel(0, 0) == Pixel(1))
+        assert(img.getPixel(0, 1) == Pixel(2))
+        assert(img.getPixel(0, 2) == Pixel(3))
+        assert(img.getPixel(1, 0) == Pixel(4))
+        assert(img.getPixel(1, 1) == Pixel(5))
+        assert(img.getPixel(1, 2) == Pixel(6))
+        assert(img.getPixel(2, 0) == Pixel(7))
+        assert(img.getPixel(2, 1) == Pixel(8))
+        assert(img.getPixel(2, 2) == Pixel(9))
+
+    }
+
     test("__image_equality__")
     {
         val i1: Image = Image(PixelGrid(grid))
@@ -72,5 +87,11 @@ class ImageTest extends FunSuite
 
         i2 = Image(PixelGrid(grid.reverse))
         assert(i1 != i2)
+    }
+
+    test("__image_unapply__")
+    {
+        val img: Image = Image(PixelGrid(grid))
+        assert(Image.unapply(img).get == PixelGrid(grid))
     }
 }

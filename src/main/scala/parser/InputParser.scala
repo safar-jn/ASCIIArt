@@ -23,11 +23,13 @@ trait InputParser
     def loader: ImageLoader
 
     /**
+     * Default implementation: SimpleAsciifier
      * @return ASCII converter
      */
     def converter: Asciifier = new SimpleAsciifier
 
     /**
+     * Default implementation: List.empty (no filters)
      * @return list of filters to use
      */
     def filters: List[Filter] = List.empty

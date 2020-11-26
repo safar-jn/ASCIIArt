@@ -1,5 +1,5 @@
 import loader.file.FileDoesNotExistException
-import model.{AsciiGrid, Image}
+import model._
 import parser._
 
 object Main extends App
@@ -13,25 +13,17 @@ object Main extends App
 
         // ---
 
-        println(">> Successfully parsed input")
-
         var img: Image = config.loader.load
-
-        println(">> Successfully loaded image")
 
         for(filter <- config.filters)
             img = filter.applyTo(img)
 
-        println(s">> Successfully applied ${config.filters.length} filters")
-
         val ascii: AsciiGrid = config.converter.convert(img)
-
-        println(">> Successfully converted to ASCII")
 
         for(renderer <- config.renderers)
             renderer.render(ascii)
 
-        println(s">> Successfully rendered ascii to ${config.renderers.length} outputs")
+        println(s">> Successfully loaded image, applied ${config.filters.length} filters and converted to ASCII")
     }
     catch
     {
