@@ -3,15 +3,15 @@ package filter
 import model.{Image, Pixel, PixelGrid}
 
 /**
- * Filter for inverting the image (255 - greyscale)
+ * Filter for inverting the Image (255 - greyscale)
  */
 class InvertFilter extends Filter
 {
     /**
-     * Applies filter to given Image
+     * Applies Filter to given Image
      *
-     * @param img original image
-     * @return filtered image
+     * @param img original Image
+     * @return filtered Image
      */
     override def applyTo(img: Image): Image =
     {

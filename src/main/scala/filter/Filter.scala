@@ -3,7 +3,7 @@ package filter
 import model.{Image, Pixel}
 
 /**
- * Generic prescription for all filters
+ * Generic prescription for all Filters
  */
 trait Filter
 {
@@ -13,10 +13,10 @@ trait Filter
     type MutablePixelGrid = Array[Array[Pixel]]
 
     /**
-     * Applies filter to given image
+     * Applies Filter to given Image
      *
-     * @param img original image
-     * @return filtered image
+     * @param img original Image
+     * @return filtered Image
      */
     def applyTo(img: Image): Image
 }

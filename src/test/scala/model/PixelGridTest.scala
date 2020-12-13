@@ -6,7 +6,7 @@ class PixelGridTest extends FunSuite
 {
     val grid: Vector[Vector[Pixel]] = Vector(Vector(Pixel(1), Pixel(2))) // 1x2 -> 1 2
 
-    test("__pixel_grid_valid_landscape__")
+    test("__PixelGrid_valid_landscape__")
     {
         val pxGrid: PixelGrid = PixelGrid(grid)
 
@@ -21,7 +21,7 @@ class PixelGridTest extends FunSuite
         }
     }
 
-    test("__pixel_grid_valid_square__")
+    test("__PixelGrid_valid_square__")
     {
         val pxGrid: PixelGrid = PixelGrid(grid :+ Vector(Pixel(3), Pixel(4)))
 
@@ -36,7 +36,7 @@ class PixelGridTest extends FunSuite
         }
     }
 
-    test("__pixel_grid_valid_portrait__")
+    test("__PixelGrid_valid_portrait__")
     {
         val pxGrid: PixelGrid = PixelGrid(grid ++ Vector(
             Vector(Pixel(3), Pixel(4)),
@@ -54,7 +54,7 @@ class PixelGridTest extends FunSuite
         }
     }
 
-    test("__ascii_grid_apply__")
+    test("__PixelGrid_apply__")
     {
         val pxGrid: PixelGrid = PixelGrid(grid :+ Vector(Pixel(3), Pixel(4)))
         assert(pxGrid(0, 0) == Pixel(1))
@@ -63,7 +63,7 @@ class PixelGridTest extends FunSuite
         assert(pxGrid(1, 1) == Pixel(4))
     }
 
-    test("__pixel_grid_invalid__")
+    test("__PixelGrid_invalid__")
     {
         assertThrows[IllegalArgumentException](PixelGrid(Vector.empty))
         assertThrows[IllegalArgumentException](PixelGrid(Vector(Vector.empty)))
@@ -77,7 +77,7 @@ class PixelGridTest extends FunSuite
         )
     }
 
-    test("__pixel_grid_equality__")
+    test("__PixelGrid_equality__")
     {
         val px1: PixelGrid = PixelGrid(grid)
         var px2: PixelGrid = PixelGrid(grid)
@@ -90,7 +90,7 @@ class PixelGridTest extends FunSuite
         assert(px1 != px2)
     }
 
-    test("__pixel_grid_unapply__")
+    test("__PixelGrid_unapply__")
     {
         val pxGrid: PixelGrid = PixelGrid(grid)
         assert(PixelGrid.unapply(pxGrid).get == grid)

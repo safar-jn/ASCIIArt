@@ -4,7 +4,7 @@ import org.scalatest.FunSuite
 
 class PixelTest extends FunSuite
 {
-    test("__pixel_greyscale_valid__")
+    test("__Pixel_greyscale_valid__")
     {
         val px: Pixel = Pixel(10)
         assert(px.greyscale == 10)
@@ -13,13 +13,13 @@ class PixelTest extends FunSuite
         assert(px.b.isEmpty)
     }
 
-    test("__pixel_greyscale_invalid__")
+    test("__Pixel_greyscale_invalid__")
     {
         assertThrows[IllegalArgumentException](Pixel(-1))
         assertThrows[IllegalArgumentException](Pixel(256))
     }
 
-    test("__pixel_rgb_valid__")
+    test("__Pixel_rgb_valid__")
     {
         var px: Pixel = Pixel(1, 1, 1)
         assert(px.r.get == 1)
@@ -34,7 +34,7 @@ class PixelTest extends FunSuite
         assert(px.greyscale == 188) // 188.45
     }
 
-    test("__pixel_rgb_invalid__")
+    test("__Pixel_rgb_invalid__")
     {
         assertThrows[IllegalArgumentException](Pixel(-1, 1, 1))
         assertThrows[IllegalArgumentException](Pixel(1, -1, 1))
@@ -46,21 +46,23 @@ class PixelTest extends FunSuite
         assertThrows[IllegalArgumentException](Pixel(256, 256, 256))
     }
 
-    test("__pixel_equality__")
+    test("__Pixel_equality__")
     {
         assert(Pixel(0) == Pixel(0))
         assert(Pixel(0) != Pixel(1))
         assert(Pixel(1,1,1) == Pixel(1,1,1))
         assert(Pixel(1,1,1) != Pixel(1,1,2))
+    }
 
-        // same greyscale; different rgb
+    test("__Pixel_equality_same_greyscale_different_RGB__")
+    {
         val p1: Pixel = Pixel(10,10,10)
         val p2: Pixel = Pixel(30,0,10)
         assert(p1.greyscale == p2.greyscale)
         assert(p1 != p2)
     }
 
-    test("__pixel_unapply__")
+    test("__Pixel_unapply__")
     {
         var px: Pixel = Pixel(1)
         assert(Pixel.unapply(px).get == (None, None, None, 1))

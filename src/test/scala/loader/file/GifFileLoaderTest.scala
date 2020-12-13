@@ -6,7 +6,7 @@ import org.scalatest.FunSuite
 
 class GifFileLoaderTest extends FunSuite
 {
-    test("__gif_file_loader_valid__")
+    test("__GifFileLoader_valid__")
     {
         val res = Image(
             PixelGrid(
@@ -22,18 +22,12 @@ class GifFileLoaderTest extends FunSuite
         assert(new GifFileLoader(new File(".").getCanonicalPath + "/src/resource/sample.gif").load == res)
     }
 
-    test("__gif_file_loader_invalid__")
+    test("__GifFileLoader_invalid__")
     {
         assertThrows[IllegalArgumentException](new GifFileLoader("""C:\file.jpg"""))
         assertThrows[IllegalArgumentException](new GifFileLoader("""C:\file.jpeg"""))
         assertThrows[IllegalArgumentException](new GifFileLoader("""C:\file.png"""))
         assertThrows[IllegalArgumentException](new GifFileLoader("""C:\file.txt"""))
-        assertThrows[FileDoesNotExistException](new GifFileLoader("""asdf.gif""").load)
-    }
-
-    test("__file_loader_FileDoesNotExistException__")
-    {
-        // without this, code coverage is very poor
-        assert((new FileDoesNotExistException).getMessage == "")
+        assertThrows[FileDoesNotExistException](new GifFileLoader("""asdf_1234_.gif""").load)
     }
 }

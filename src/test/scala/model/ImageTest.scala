@@ -9,7 +9,7 @@ class ImageTest extends FunSuite
         Vector(Pixel(4), Pixel(5), Pixel(6))
     )
 
-    test("__image_valid_landscape_")
+    test("__Image_valid_landscape__")
     {
         val img: Image = Image(PixelGrid(grid))
 
@@ -24,7 +24,7 @@ class ImageTest extends FunSuite
         }
     }
 
-    test("__image_valid_square__")
+    test("__Image_valid_square__")
     {
         val img: Image = Image(PixelGrid(grid :+ Vector(Pixel(7), Pixel(8), Pixel(9))))
 
@@ -39,7 +39,7 @@ class ImageTest extends FunSuite
         }
     }
 
-    test("__image_valid_portrait__")
+    test("__Image_valid_portrait__")
     {
         val img: Image = Image(
             PixelGrid(
@@ -61,7 +61,7 @@ class ImageTest extends FunSuite
         }
     }
 
-    test("__image_getPixel__")
+    test("__Image_getPixel__")
     {
         val img: Image = Image(PixelGrid(grid :+ Vector(Pixel(7), Pixel(8), Pixel(9))))
         assert(img.getPixel(0, 0) == Pixel(1))
@@ -76,7 +76,7 @@ class ImageTest extends FunSuite
 
     }
 
-    test("__image_equality__")
+    test("__Image_equality__")
     {
         val i1: Image = Image(PixelGrid(grid))
         var i2: Image = Image(PixelGrid(grid))
@@ -89,7 +89,7 @@ class ImageTest extends FunSuite
         assert(i1 != i2)
     }
 
-    test("__image_unapply__")
+    test("__Image_unapply__")
     {
         val img: Image = Image(PixelGrid(grid))
         assert(Image.unapply(img).get == PixelGrid(grid))

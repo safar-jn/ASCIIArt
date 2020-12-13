@@ -5,7 +5,7 @@ package model
  *
  * @param pixelGrid 2D grid of pixels
  */
-case class Image(pixelGrid: PixelGrid)
+case class Image(private val pixelGrid: PixelGrid)
 {
     /**
      * Helper variables for height and width of the image

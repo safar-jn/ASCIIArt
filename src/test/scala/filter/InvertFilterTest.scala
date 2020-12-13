@@ -7,7 +7,7 @@ class InvertFilterTest extends FunSuite
 {
     val invert: InvertFilter = new InvertFilter
 
-    test("__invert_valid__")
+    test("__InvertFilter_invert_valid__")
     {
         val img: Image = Image(
             PixelGrid(
@@ -32,7 +32,7 @@ class InvertFilterTest extends FunSuite
         assert(invert.applyTo(invert.applyTo(img)) == img)
     }
 
-    test("__invert_min_max__")
+    test("__InvertFilter_invert_min_max__")
     {
         val img: Image = Image(
             PixelGrid(

@@ -13,7 +13,7 @@ final class InvalidArgumentValueException(msg: String = "") extends RuntimeExcep
 final class MissingMandatoryArgumentException(msg: String = "") extends RuntimeException(msg)
 
 /**
- * Generic prescription for all input parsers
+ * Generic prescription for all InputParsers
  */
 trait InputParser
 {

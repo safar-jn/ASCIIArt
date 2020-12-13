@@ -6,7 +6,7 @@ class AsciiGridTest extends FunSuite
 {
     val grid: Vector[Vector[Char]] = Vector(Vector('a', 'b')) // 1x2 -> a b
 
-    test("__ascii_grid_valid_landscape__")
+    test("__AsciiGrid_valid_landscape__")
     {
         val asciiGrid: AsciiGrid = AsciiGrid(grid)
 
@@ -21,7 +21,7 @@ class AsciiGridTest extends FunSuite
         }
     }
 
-    test("__ascii_grid_valid_square__")
+    test("__AsciiGrid_valid_square__")
     {
         val asciiGrid: AsciiGrid = AsciiGrid(grid :+ Vector('c', 'd'))
 
@@ -36,7 +36,7 @@ class AsciiGridTest extends FunSuite
         }
     }
 
-    test("__ascii_grid_valid_portrait__")
+    test("__AsciiGrid_valid_portrait__")
     {
         val asciiGrid: AsciiGrid = AsciiGrid(grid ++ Vector(
             Vector('c', 'd'),
@@ -54,7 +54,7 @@ class AsciiGridTest extends FunSuite
         }
     }
 
-    test("__ascii_grid_apply__")
+    test("__AsciiGrid_apply__")
     {
         val asciiGrid: AsciiGrid = AsciiGrid(grid :+ Vector('c', 'd'))
         assert(asciiGrid(0, 0) == 'a')
@@ -63,7 +63,7 @@ class AsciiGridTest extends FunSuite
         assert(asciiGrid(1, 1) == 'd')
     }
 
-    test("__ascii_grid_invalid__")
+    test("__AsciiGrid_invalid__")
     {
         assertThrows[IllegalArgumentException](AsciiGrid(Vector.empty))
         assertThrows[IllegalArgumentException](AsciiGrid(Vector(Vector.empty)))
@@ -77,7 +77,7 @@ class AsciiGridTest extends FunSuite
         )
     }
 
-    test("__ascii_grid_equality__")
+    test("__AsciiGrid_equality__")
     {
         val as1: AsciiGrid = AsciiGrid(grid)
         var as2: AsciiGrid = AsciiGrid(grid)
@@ -90,7 +90,7 @@ class AsciiGridTest extends FunSuite
         assert(as1 != as2)
     }
     
-    test("__ascii_grid_unapply__")
+    test("__AsciiGrid_unapply__")
     {
         val asciiGrid: AsciiGrid = AsciiGrid(grid)
         assert(AsciiGrid.unapply(asciiGrid).get == grid)

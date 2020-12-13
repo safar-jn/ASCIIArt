@@ -3,7 +3,7 @@ package filter
 import model.{Image, Pixel, PixelGrid}
 
 /**
- * Filter for flipping the image
+ * Filter for flipping the Image
  *
  * @param axis axis to flip by {x,y}
  */
@@ -12,10 +12,10 @@ class FlipFilter(val axis: Char) extends Filter
     require(axis.toLower == 'x' || axis.toLower == 'y', "Axis must be 'x' or 'y'")
 
     /**
-     * Applies filter to given image
+     * Applies Filter to given Image
      *
-     * @param img original image
-     * @return filtered image
+     * @param img original Image
+     * @return filtered Image
      */
     override def applyTo(img: Image): Image =
     {

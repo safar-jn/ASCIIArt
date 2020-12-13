@@ -3,17 +3,17 @@ package filter
 import model.{Image, Pixel, PixelGrid}
 
 /**
- * Filter for raising/decreasing brightness (greyscale value)
+ * Filter for raising/decreasing brightness (greyscale value) of given Image
  *
- * @param brightness level of brightness
+ * @param brightness level of brightness to add/subtract
  */
 class BrightnessFilter(val brightness: Int) extends Filter
 {
     /**
-     * Applies filter to given image
+     * Applies Filter to given Image
      *
-     * @param img original image
-     * @return filtered image
+     * @param img original Image
+     * @return filtered Image
      */
     override def applyTo(img: Image): Image =
     {

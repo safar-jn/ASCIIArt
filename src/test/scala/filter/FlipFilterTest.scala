@@ -25,7 +25,7 @@ class FlipFilterTest extends FunSuite
     val flipX: FlipFilter = new FlipFilter('x')
     val flipY: FlipFilter = new FlipFilter('y')
 
-    test("__flip_valid_min__")
+    test("__FlipFilter_flip_valid_min__")
     {
         val i1: Image = Image(
             PixelGrid(
@@ -55,7 +55,7 @@ class FlipFilterTest extends FunSuite
         assert(flipY.applyTo(i3) == i3)
     }
 
-    test("__flip_valid_x_even__")
+    test("__FlipFilter_flip_valid_x_even__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -70,7 +70,7 @@ class FlipFilterTest extends FunSuite
         assert(flipX.applyTo(flipX.applyTo(imgEven)) == imgEven)
     }
 
-    test("__flip_valid_x_odd__")
+    test("__FlipFilter_flip_valid_x_odd__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -86,7 +86,7 @@ class FlipFilterTest extends FunSuite
         assert(flipX.applyTo(flipX.applyTo(imgOdd)) == imgOdd)
     }
 
-    test("__flip_valid_y_even__")
+    test("__FlipFilter_flip_valid_y_even__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -101,7 +101,7 @@ class FlipFilterTest extends FunSuite
         assert(flipY.applyTo(flipY.applyTo(imgEven)) == imgEven)
     }
 
-    test("__flip_valid_y_odd__")
+    test("__FlipFilter_flip_valid_y_odd__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -117,7 +117,7 @@ class FlipFilterTest extends FunSuite
         assert(flipY.applyTo(flipY.applyTo(imgOdd)) == imgOdd)
     }
 
-    test("__flip_valid_xy__")
+    test("__FlipFilter_flip_valid_xy__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -134,10 +134,12 @@ class FlipFilterTest extends FunSuite
         assert(flipY.applyTo(flipX.applyTo(flipX.applyTo(flipY.applyTo(imgEven)))) == imgEven)
     }
 
-    test("__flip_invalid__")
+    test("__FlipFilter_flip_invalid__")
     {
         assertThrows[IllegalArgumentException](new FlipFilter('a'))
         assertThrows[IllegalArgumentException](new FlipFilter('z'))
         assertThrows[IllegalArgumentException](new FlipFilter('!'))
+        assertThrows[IllegalArgumentException](new FlipFilter('0'))
+        assertThrows[IllegalArgumentException](new FlipFilter('1'))
     }
 }

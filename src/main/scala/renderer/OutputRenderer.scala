@@ -3,7 +3,7 @@ package renderer
 import model.AsciiGrid
 
 /**
- * Generic prescription for all output renderers
+ * Generic prescription for all OutputRenderers
  */
 trait OutputRenderer
 {

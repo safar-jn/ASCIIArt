@@ -13,17 +13,18 @@ class ConsoleRendererTest extends FunSuite
         )
     )
     val res: String = s"ab${System.lineSeparator}cd${System.lineSeparator}"
+    val renderer: ConsoleRenderer = new ConsoleRenderer
 
-    test("__console_renderer_stringify__")
+    test("__ConsoleRenderer_stringify__")
     {
-        assert(new ConsoleRenderer().stringify(ascii) == res)
+        assert(renderer.stringify(ascii) == res)
     }
 
-    test("__console_renderer_render__")
+    test("__ConsoleRenderer_render__")
     {
         val output: ByteArrayOutputStream = new ByteArrayOutputStream
+        Console.withOut(output){ renderer.render(ascii) }
 
-        Console.withOut(output){ new ConsoleRenderer().render(ascii) }
         assert(output.toString == res)
     }
 }

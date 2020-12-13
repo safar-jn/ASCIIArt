@@ -8,7 +8,7 @@ import renderer._
 
 class ConsoleInputParserTest extends FunSuite
 {
-    test("__console_input_parser_validate__")
+    test("__ConsoleInputParser_validate__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assert(!parser.validate(None, "[ab]*"))
@@ -16,7 +16,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.validate(Some("abababba"), "[ab]*"))
     }
 
-    test("__console_input_parser_parseArg_image_valid__")
+    test("__ConsoleInputParser_parseArg_image_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -42,7 +42,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.loader.isInstanceOf[GifFileLoader])
     }
 
-    test("__console_input_parser_parseArg_image_invalid__")
+    test("__ConsoleInputParser_parseArg_image_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--image", None))
@@ -51,7 +51,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--image", Some("file*.png")))
     }
 
-    test("__console_input_parser_parseArg_rotate_valid__")
+    test("__ConsoleInputParser_parseArg_rotate_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -65,7 +65,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.filters.last.isInstanceOf[RotateFilter])
     }
 
-    test("__console_input_parser_parseArg_rotate_invalid__")
+    test("__ConsoleInputParser_parseArg_rotate_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--rotate", None))
@@ -73,7 +73,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--rotate", Some("asdf")))
     }
 
-    test("__console_input_parser_parseArg_scale_valid__")
+    test("__ConsoleInputParser_parseArg_scale_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -90,14 +90,14 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.filters.last.isInstanceOf[ScaleFilter])
     }
 
-    test("__console_input_parser_parseArg_scale_invalid__")
+    test("__ConsoleInputParser_parseArg_scale_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--scale", None))
         assertThrows[InvalidArgumentValueException](parser.parseArg("--scale", Some("asdf")))
     }
 
-    test("__console_input_parser_parseArg_invert_valid__")
+    test("__ConsoleInputParser_parseArg_invert_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -105,7 +105,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.filters.last.isInstanceOf[InvertFilter])
     }
 
-    test("__console_input_parser_parseArg_invert_invalid__")
+    test("__ConsoleInputParser_parseArg_invert_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--invert", Some(" ")))
@@ -113,7 +113,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--invert", Some("asdf")))
     }
 
-    test("__console_input_parser_parseArg_flip_valid__")
+    test("__ConsoleInputParser_parseArg_flip_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -130,7 +130,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.filters.last.isInstanceOf[FlipFilter])
     }
 
-    test("__console_input_parser_parseArg_flip_invalid__")
+    test("__ConsoleInputParser_parseArg_flip_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--flip", None))
@@ -139,7 +139,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--flip", Some("asdf")))
     }
 
-    test("__console_input_parser_parseArg_brightness_valid__")
+    test("__ConsoleInputParser_parseArg_brightness_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -153,7 +153,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.filters.last.isInstanceOf[BrightnessFilter])
     }
 
-    test("__console_input_parser_parseArg_brightness_invalid__")
+    test("__ConsoleInputParser_parseArg_brightness_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--brightness", None))
@@ -161,7 +161,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--brightness", Some("asdf")))
     }
 
-    test("__console_input_parser_parseArg_outputConsole_valid__")
+    test("__ConsoleInputParser_parseArg_outputConsole_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -169,7 +169,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.renderers.last.isInstanceOf[ConsoleRenderer])
     }
 
-    test("__console_input_parser_parseArg_outputConsole_invalid__")
+    test("__ConsoleInputParser_parseArg_outputConsole_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--output-console", Some(" ")))
@@ -177,7 +177,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--output-console", Some("asdf")))
     }
 
-    test("__console_input_parser_parseArg_outputFile_valid__")
+    test("__ConsoleInputParser_parseArg_outputFile_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
 
@@ -191,7 +191,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.renderers.last.isInstanceOf[FileRenderer])
     }
 
-    test("__console_input_parser_parseArg_outputFile_invalid__")
+    test("__ConsoleInputParser_parseArg_outputFile_invalid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[InvalidArgumentValueException](parser.parseArg("--output-file", None))
@@ -199,7 +199,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.parseArg("--output-file", Some("file*.txt")))
     }
 
-    test("__console_input_parser_parseArg_unknown_arg__")
+    test("__ConsoleInputParser_parseArg_unknown_arg__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         assertThrows[UnknownArgumentException](parser.parseArg("asdf", None))
@@ -207,7 +207,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[UnknownArgumentException](parser.parseArg("--someOtherArg", None))
     }
 
-    test("__console_input_parser_setup_valid__")
+    test("__ConsoleInputParser_setup_valid__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         val args: List[String] = List("--image", "file.png", "--output-console", "--invert", "--flip", "x")
@@ -235,7 +235,7 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.renderers.last.isInstanceOf[FileRenderer])
     }
 
-    test("__console_input_parser_setup_invalid_unknown_arg__")
+    test("__ConsoleInputParser_setup_invalid_unknown_arg__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         val args: List[String] = List("--image", "file.png", "--doSomething", "--output-console")
@@ -243,7 +243,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[UnknownArgumentException](parser.setup(args.toArray))
     }
 
-    test("__console_input_parser_setup_invalid_invalid_value__")
+    test("__ConsoleInputParser_setup_invalid_invalid_value__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         val args: List[String] = List("--image", "--flip", "--output-console")
@@ -251,7 +251,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[InvalidArgumentValueException](parser.setup(args.toArray))
     }
 
-    test("__console_input_parser_setup_invalid_missing_mandatory__")
+    test("__ConsoleInputParser_setup_invalid_missing_mandatory__")
     {
         val parser: ConsoleInputParser = new ConsoleInputParser
         var args: List[String] = List("--image", "file.jpg", "--invert")
@@ -268,7 +268,7 @@ class ConsoleInputParserTest extends FunSuite
         assertThrows[MissingMandatoryArgumentException](parser.setup(args.toArray))
     }
 
-    test("__console_input_parser_apply__")
+    test("__ConsoleInputParser_apply__")
     {
         val args: List[String] = List("--image", "file.png", "--output-console", "--invert", "--flip", "x")
         val parser: InputParser = ConsoleInputParser(args.toArray)
@@ -280,13 +280,5 @@ class ConsoleInputParserTest extends FunSuite
         assert(parser.filters.last.isInstanceOf[FlipFilter])
         assert(parser.renderers.length == 1)
         assert(parser.renderers.last.isInstanceOf[ConsoleRenderer])
-    }
-
-    test("__input_parser_exceptions__")
-    {
-        // without this, code coverage is very poor
-        assert((new UnknownArgumentException).getMessage == "")
-        assert((new InvalidArgumentValueException).getMessage == "")
-        assert((new MissingMandatoryArgumentException).getMessage == "")
     }
 }

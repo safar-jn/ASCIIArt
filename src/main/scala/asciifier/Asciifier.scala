@@ -3,21 +3,21 @@ package asciifier
 import model.{Pixel, Image, AsciiGrid}
 
 /**
- * Generic prescription for all AsciiConverters
+ * Generic prescription for all ASCII converters (Asciifiers)
  */
 trait Asciifier
 {
     /**
      * List containing chars used for the resulting ASCII image
      */
-    val charset: List[Char]
+    protected val charset: List[Char]
 
     /**
      * Main logic used for transforming pixels into chars
      * Default implementation: uses the 10 levels of grey method
-     *      simply takes greyscale value of given pixel and assigns it a char from _set:
-     *          _set.head being darkest
-     *          _set.last being brightest
+     *      simply takes greyscale value of given pixel and assigns it a char from charset:
+     *          charset.head being darkest
+     *          charset.last being brightest
      *
      * @param pixel original RGB pixel
      * @return char which represents converted pixel

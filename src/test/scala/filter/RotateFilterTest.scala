@@ -40,7 +40,7 @@ class RotateFilterTest extends FunSuite
         )
     )
     
-    test("__rotate_valid_min__")
+    test("__RotateFilter_rotate_valid_min__")
     {
         val img: Image = Image(PixelGrid(Vector(Vector(Pixel(1)))))
         assert(new RotateFilter(0).applyTo(img) == img)
@@ -50,7 +50,7 @@ class RotateFilterTest extends FunSuite
         assert(new RotateFilter(360).applyTo(img) == img)
     }
 
-    test("__rotate_valid_positive_deg__")
+    test("__RotateFilter_rotate_valid_positive_deg__")
     {
         assert(new RotateFilter(0).applyTo(img_0) == img_0)
         assert(new RotateFilter(90).applyTo(img_0) == img_90)
@@ -63,7 +63,7 @@ class RotateFilterTest extends FunSuite
         assert(new RotateFilter(720).applyTo(img_0) == img_0)
     }
 
-    test("__rotate_valid_negative_deg__")
+    test("__RotateFilter_rotate_valid_negative_deg__")
     {
         assert(new RotateFilter(-0).applyTo(img_0) == img_0)
         assert(new RotateFilter(-90).applyTo(img_0) == img_270)
@@ -76,7 +76,7 @@ class RotateFilterTest extends FunSuite
         assert(new RotateFilter(-720).applyTo(img_0) == img_0)
     }
 
-    test("__rotate_invalid__")
+    test("__RotateFilter_rotate_invalid__")
     {
         for(deg <- -1000 to 1000)
             if(deg % 90 != 0)

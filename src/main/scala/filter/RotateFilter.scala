@@ -3,7 +3,7 @@ package filter
 import model.{Image, Pixel, PixelGrid}
 
 /**
- * Filter for rotating the image
+ * Filter for rotating the Image
  *
  * @param degrees number of degrees to rotate
  */
@@ -12,10 +12,10 @@ class RotateFilter(val degrees: Int) extends Filter
     require(degrees % 90 == 0, "Sorry, that's too complex :( -> (number of degrees must be divisible by 90)")
 
     /**
-     * Applies filter to given Image
+     * Applies Filter to given Image
      *
-     * @param img original image
-     * @return filtered image
+     * @param img original Image
+     * @return filtered Image
      */
     override def applyTo(img: Image): Image =
     {

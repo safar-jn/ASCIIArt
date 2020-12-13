@@ -14,7 +14,7 @@ class BrightnessFilterTest extends FunSuite
         )
     )
 
-    test("__brightness_in_bounds__")
+    test("__BrightnessFilter_brightness_in_bounds__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -28,7 +28,7 @@ class BrightnessFilterTest extends FunSuite
         assert(new BrightnessFilter(50).applyTo(img) == filtered)
     }
 
-    test("__brightness_out_of_lower_bound__")
+    test("__BrightnessFilter_brightness_out_of_lower_bound__")
     {
         val filtered: Image = Image(
             PixelGrid(
@@ -42,7 +42,7 @@ class BrightnessFilterTest extends FunSuite
         assert(new BrightnessFilter(-1000).applyTo(img) == filtered)
     }
 
-    test("__brightness_out_of_upper_bound__")
+    test("__BrightnessFilter_brightness_out_of_upper_bound__")
     {
         val filtered: Image = Image(
             PixelGrid(

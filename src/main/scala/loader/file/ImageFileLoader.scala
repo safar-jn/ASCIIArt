@@ -13,7 +13,7 @@ import loader.ImageLoader
 final class FileDoesNotExistException(msg: String = "") extends IIOException(msg)
 
 /**
- * Generic prescription for all image loaders, loading image from a file
+ * Generic prescription for all ImageLoaders, loading image from a file
  *
  * @param path path to a image file
  */

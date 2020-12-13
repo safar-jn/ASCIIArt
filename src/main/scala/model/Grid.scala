@@ -1,7 +1,7 @@
 package model
 
 /**
- * Generic prescription for all grids (aka. 2D vectors)
+ * Generic prescription for all Grids (aka. 2D vectors)
  */
 trait Grid
 {
