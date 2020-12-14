@@ -1,9 +1,13 @@
-import loader.file.FileDoesNotExistException
-import model._
-import parser._
+import model.{Image, AsciiGrid}
+import parser.{InputParser, ConsoleInputParser}
 
 object Main extends App
 {
+    println()
+    println("=" * (25 * 2 + 18))
+    println(s"${" " * 25}ASCIIArt generator${" " * 25}")
+    println("=" * (25 * 2 + 18))
+
     try
     {
         /**
@@ -14,27 +18,33 @@ object Main extends App
         // ---
 
         var img: Image = config.loader.load
+        println(s">> Loaded given image")
 
         for(filter <- config.filters)
             img = filter.applyTo(img)
+        println(s">> Applied ${config.filters.length} filter(s)")
 
         val ascii: AsciiGrid = config.converter.convert(img)
+        println(s">> Converted to ASCII")
 
         for(renderer <- config.renderers)
             renderer.render(ascii)
-
-        println(s">> Successfully loaded image, applied ${config.filters.length} filters and converted to ASCII")
+        println(s">> Rendered result")
     }
     catch
     {
-        case e: UnknownArgumentException => println(s">> UnknownArgument: ${e.getMessage}")
-        case e: InvalidArgumentValueException => println(s">> InvalidArgumentValue: ${e.getMessage}")
-        case e: MissingMandatoryArgumentException => println(s">> MissingArgument: ${e.getMessage}")
-        case e: FileDoesNotExistException => println(s">> FileDoesNotExist: ${e.getMessage}")
+        case e: Exception =>
+        {
+            println(s">> !!! ERROR !!!")
+            println(s">>\ttype: ${e.getClass.getSimpleName}")
+            println(s">>\tmsg: ${e.getMessage}")
+            println(s">>")
+        }
     }
     finally
     {
         println(">> Exiting application...")
         println(">> Have a nice day :)")
+        println()
     }
 }
