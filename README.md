@@ -1,7 +1,7 @@
 # ASCII Art
 
-[![pipeline status](https://gitlab.fit.cvut.cz/BI-OOP/B201/asciiart/badges/master/pipeline.svg)](https://gitlab.fit.cvut.cz/BI-OOP/B201/asciiart)
-[![coverage report](https://gitlab.fit.cvut.cz/BI-OOP/B201/asciiart/badges/master/coverage.svg)](https://gitlab.fit.cvut.cz/BI-OOP/B201/asciiart/commits/master)
+[![pipeline status](https://gitlab.fit.cvut.cz/BI-OOP/B201/asciiart/badges/master/pipeline.svg)](https://gitlab.fit.cvut.cz/safarj13/asciiart)
+[![coverage report](https://gitlab.fit.cvut.cz/BI-OOP/B201/asciiart/badges/master/coverage.svg)](https://gitlab.fit.cvut.cz/safarj13/asciiart/commits/master)
 
 Scala application used for converting regular images to ASCII format.
 
