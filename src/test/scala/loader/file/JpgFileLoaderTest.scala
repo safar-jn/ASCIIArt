@@ -11,7 +11,7 @@ class JpgFileLoaderTest extends FunSuite
         val res = Image(
             PixelGrid(
                 Vector(
-                    Vector(Pixel(254, 0, 0), Pixel(1, 255, 1), Pixel(0, 0, 254)),
+                    Vector(Pixel(254, 0, 0), Pixel(0, 255, 1), Pixel(0, 0, 254)),
                     Vector(Pixel(255, 254, 1), Pixel(255, 0, 254), Pixel(0, 255, 255)),
                     Vector(Pixel(0, 0, 0), Pixel(128, 128, 128), Pixel(255, 255, 255)),
                 )
